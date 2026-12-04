@@ -5,6 +5,7 @@ import { useEffect, useState, type ChangeEvent, type ReactNode } from 'react';
 import { MAX_HABITS, MAX_PEOPLE, MAX_PLACES, type MyData } from '../core/myData';
 import { isAndroidApp, reschedule } from '../notifications/schedule';
 import { addDocument, listDocuments, removeDocument, type Doc } from '../shared/documents';
+import { ayeshaData } from '../shared/ayesha';
 import { shrink } from '../shared/photo';
 import { useMyData } from '../shared/useMyData';
 
@@ -23,6 +24,7 @@ export function Setup() {
   const [native, setNative] = useState(false);
   const [docs, setDocs] = useState<Doc[]>([]);
   const [docLabel, setDocLabel] = useState('');
+  const [confirmDemo, setConfirmDemo] = useState(false);
 
   const refresh = () => listDocuments().then(setDocs).catch(() => setMessage('Documents cannot be opened here.'));
   useEffect(() => { setNative(isAndroidApp()); void refresh(); }, []);
@@ -40,6 +42,16 @@ export function Setup() {
     event.target.value = '';
     if (!file) return;
     try { await use(await shrink(file, size)); } catch { setMessage('That photo could not be saved.'); }
+  }
+
+  // Two taps, because this replaces what the family entered.
+  async function loadDemo() {
+    if (!confirmDemo) { setConfirmDemo(true); return; }
+    setConfirmDemo(false);
+    try {
+      update(await ayeshaData());
+      setMessage('Demo for Ayesha loaded.');
+    } catch { setMessage('The demo could not be loaded.'); }
   }
 
   async function turnOn() {
@@ -126,6 +138,10 @@ export function Setup() {
         }, 1600)} />
       </label>
       </Section>
+
+      <button type="button" className="button secondary" onClick={loadDemo}>
+        {confirmDemo ? 'Tap again to replace these details' : 'Load demo: Ayesha'}
+      </button>
 
       <div className="status" aria-live="polite">{message}</div>
       {native

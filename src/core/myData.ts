@@ -13,7 +13,7 @@ export const isTime = (v: string) => /^([01]\d|2[0-3]):[0-5]\d$/.test(v);
 // Made-up defaults, shown until the family adds real details. No phone numbers or address.
 export const demoData = (): MyData => ({
   version: 1,
-  name: 'Amina',
+  name: 'Ayesha',
   home: '',
   family: [
     { name: 'Sara', relationship: 'your daughter', phone: '', story: 'You and Sara spent a sunny afternoon by the kitchen window.', photo: '' },
