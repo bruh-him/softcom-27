@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   manifest: '/manifest.webmanifest',
   icons: { icon: '/icons/icon-192.png', apple: '/icons/icon-192.png' },
 };
-export const viewport: Viewport = { themeColor: '#0c0b0f', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#fefae0', width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
