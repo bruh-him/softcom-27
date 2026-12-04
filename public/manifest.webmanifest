@@ -2,7 +2,7 @@
   "id": "/app/",
   "name": "My Helper",
   "short_name": "My Helper",
-  "description": "A familiar memory and one next step for today.",
+  "description": "Family memories, daily tasks, your things and the way home.",
   "start_url": "/app/",
   "scope": "/",
   "display": "standalone",

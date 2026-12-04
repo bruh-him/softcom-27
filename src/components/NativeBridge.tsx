@@ -1,18 +1,20 @@
 'use client';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect } from 'react';
-import { isAndroidApp, onReminderTap, topUp } from '../notifications/reminders';
-import { routines } from '../shared/fixtures';
+import { readMyData } from '../core/myData';
+import { isAndroidApp, onReminderTap, reschedule } from '../notifications/schedule';
+import { DATA_KEY } from '../shared/useMyData';
 
-/** Inside the Android app: skip the download page and open the routine from a reminder. */
+/** Inside the Android app: skip the download page, keep reminders topped up and handle taps. */
 export function NativeBridge() {
   const router = useRouter();
   const path = usePathname();
 
   useEffect(() => {
     if (!isAndroidApp()) return;
-    topUp(routines[0]).catch(() => {});
-    return onReminderTap(routines, (to) => router.push(to));
+    // Also replaces any reminders left by earlier versions.
+    reschedule(readMyData(localStorage.getItem(DATA_KEY)), false).catch(() => {});
+    return onReminderTap(() => router.push('/app/'));
   }, [router]);
 
   useEffect(() => {

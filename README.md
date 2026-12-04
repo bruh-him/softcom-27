@@ -1,6 +1,6 @@
 # My Helper
 
-A familiar memory and one next step for today, for an adult living with early-stage dementia. Built for the Softcom '27 Inclusion and Accessibility track.
+Family memories, daily tasks, finding things and the way home: for an adult living with early-stage dementia. Built for the Softcom '27 Inclusion and Accessibility track.
 
 - Live: https://softcom-27.vercel.app/
 - Technical brief: [docs/technical-brief.md](docs/technical-brief.md)

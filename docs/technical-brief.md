@@ -10,11 +10,11 @@ Softcom '27 Hackathon, Inclusion and Accessibility track, ACM GIKI. 5 December 2
 
 **User.** An adult living with early-stage dementia who already uses an Android phone. The demo uses a fictional person, "Amina".
 
-**Barrier.** Recalling who is close to them and what to do next, without opening menus, typing or setting alarms.
+**Barrier.** Remembering who family members are, what to do during the day, where things and documents are kept, and the way home.
 
-**Solution.** One home screen with a familiar memory, family names, a single daily task and a reminder the app times itself. A help code lets a passer-by contact family.
+**Solution.** One screen with large buttons: family pictures and memories with one-tap calls, daily tasks with reminders, photos showing where things are kept, directions home and a document vault. A family member sets up the details once.
 
-**Intended outcome.** Within two minutes the person can open a memory, read today's task and mark it done without help. **This has not yet been tested with anyone from the target group.**
+**Intended outcome.** Within two minutes the person can find where their keys are kept or call a family member without help. **This has not yet been tested with anyone from the target group.**
 
 ## 2. How the person uses it
 
@@ -22,28 +22,37 @@ Interaction is by touch and sight, in plain English.
 
 | Part of the screen | What it does |
 | --- | --- |
-| Header | Short lines: greeting, today's date, reassurance |
-| VAULT | Opens a memory with a picture and story, behind a vault door animation |
-| Profile card | Flips to a QR code ("Me (QR)") |
-| Family | Names and relationships |
-| TASKS | Today's task, "Check the mint", with one button: "I have done this" |
-| Bell | Reminder setup |
+| Header | Today's date, a greeting and the Setup button |
+| My family (large card) | For each person: a picture together, "This is Sara, your daughter", a memory and a Call button |
+| Daily tasks (tile) | Tasks a family member set up, each with its time and what to do |
+| My things (tile) | Photos and notes showing where things are kept |
+| Take me home (tile) | Shows the home address and opens directions in the phone's map |
+| Documents (tile) | Pictures of documents in the vault |
+| My help code | A QR code someone else can scan |
+| Setup (gear button) | For a family member: people, tasks, things, address, documents |
 
-**Reminders.** The Android app asks once when the person wakes, sleeps, works and is free. It then schedules at most one notification a day, at a random minute inside free time and outside work and sleep, for the next 30 days. Nobody sets a reminder time. Marking the task done cancels that day's reminder. Tapping a reminder opens the task. A test button sends one after a minute.
+**Reminders (Android app).** After "Save and turn on reminders" in Setup, the phone schedules the next 14 days:
 
-We make no claim that reminders improve memory or form habits. We have no evidence for that.
+- each daily task at its time (up to six);
+- 11:00, a family member's name, opening their memory;
+- 16:00, "Do you want your keys?", opening where things are kept.
 
-**Help code.** Scanning it opens a page with a first name, "I may need help" and a button to call a family contact.
+Opening the app tops the schedule up. Tapping a notification opens the matching screen. Medicine tasks are reminders only: the app records no doses and tells the person to ask family if unsure.
+
+**Help code.** Scanning it opens a page with a first name, "I may need help" and a button to call a family member. It appears only after a family number is saved. It never includes the home address.
 
 ## 3. Design decisions
 
-- One main screen, large touch targets and labelled actions.
-- High-contrast forest green on cream; the lightest accent (moss) is used for borders only.
-- Atkinson Hyperlegible, a typeface designed for low-vision readers.
-- Reduced-motion settings turn off the sliding header and vault doors.
+- One home screen: a large "My family" card, four illustrated tiles and the help code. No hidden gestures or moving text.
+- Details open in a sheet from the bottom, closed by its button or a tap outside.
+- Every action has a text label; pictures support the words and do not replace them.
+- Flat vector illustrations drawn for this project.
+- Forest green on cream for contrast; large touch targets; visible keyboard focus.
+- Atkinson Hyperlegible typeface. Reduced-motion settings turn off animation.
 - No quiz, score or timer.
+- Setup is separate from everyday use, grouped into collapsible sections.
 
-Design guidance consulted: AbilityNet's factsheet on designing for dementia and Alzheimer's Society web guidance. These are advisory, not evidence about this product.
+We follow general good-practice interface patterns so the screens are familiar to anyone. Whether they work for people with dementia has not been tested.
 
 ## 4. Technical implementation
 
@@ -51,49 +60,50 @@ Design guidance consulted: AbilityNet's factsheet on designing for dementia and 
 | --- | --- |
 | Web app | Next.js 16 static export, React 19, TypeScript |
 | Offline | Service worker generated at build time that caches the exported files; installable as a PWA |
-| Android | Capacitor 9 wrapper, Local Notifications plugin, Android 8 or newer |
-| Storage | Browser storage on the device. No backend, account or database |
+| Android | Capacitor 9 wrapper with local notifications, Android 8 or newer |
+| Storage | Browser storage on the device; documents in IndexedDB, encrypted with AES-GCM (Web Crypto). No backend or account |
+| Calls and directions | Standard `tel:` link and a map link; the app itself reads no location |
 | Hosting | Vercel, static files |
 | Build | GitHub Actions runs the type check and tests, then builds the APK |
 
-**Structure.**
+**Structure.** `src/core/` holds pure logic (reading saved details safely, planning reminders), with tests in `tests/core/`. `src/notifications/` is the only code that talks to Android notifications. `src/components/` and `src/app/` are the screens.
 
-- `src/core/`: pure logic with no clock, storage or network. `routine.ts` handles daily completion; `reminderPlan.ts` picks reminder times.
-- `src/notifications/`: the only code that talks to Android notifications.
-- `src/components/`, `src/app/`: screens.
-- `tests/core/`: 19 tests covering leap years and impossible dates, next-day reset, damaged saved data, sleep past midnight, work hours and days with no free time.
-
-**One web app, two ways in.** The current test APK loads the live site inside the app, so web changes arrive without reinstalling. Android supplies notifications, which work with the app closed because they are scheduled on the phone.
+The current test APK loads the live site inside the app, so web changes arrive without reinstalling.
 
 ## 5. Privacy and safety
 
-- The repository and demo contain only fictional people, pictures and numbers.
-- Stored on the device: task completion dates, onboarding answers and the planned reminder times. They are **not encrypted** and stay until app data is cleared. Nothing is sent to a server.
-- The app uses no microphone, camera, location or tracking.
-- **The help code is readable by anyone who scans it.** Its details travel after "#" in the link, which browsers do not send to the server. A real deployment would need consent and a way to choose what is shown.
-- The app is a memory and task cue. It is not a medical device and gives no medication or health advice.
-- No AI model or external API runs inside the product. AI coding assistance (Claude) was used to build it.
+- The repository and demo contain only fictional people and pictures, with no real numbers or addresses.
+- Everything entered stays on that phone until it is removed or app data is cleared. Nothing is uploaded.
+- Document pictures are encrypted with a key that cannot be exported. This protects the stored files, not the screen: **anyone who can open the app can view them.**
+- Names, phone numbers, the home address, tasks and other photos are **not encrypted**.
+- Setup and the vault have no password.
+- Notification text (names, task and item names) can be visible on a locked phone.
+- No location tracking. We chose not to follow the person's movements; "Take me home" opens the map only when tapped, sending the saved address to Google Maps.
+- **The help code is readable by anyone who scans it.** Its details travel after "#" in the link, which browsers do not send to the server. A real deployment would need consent.
+- It is not a medical device or an emergency service.
+- No AI model runs inside the product. AI coding assistance (Claude) was used to build it.
 
 ## 6. What was verified
 
 | Check | Result |
 | --- | --- |
-| Type check, 19 core tests, production build | Passed |
-| Live pages load on Vercel | Passed |
-| Offline reopening in headless Firefox | Passed on an earlier version of the screens |
-| A reminder arriving on an Android phone | Reported working by the team (version 1.0) |
-| Test reminder and new home screen in APK 1.2 | Reported working by the team, before the latest colours and layout changes |
+| Type check, core tests, production build | Passed |
+| Each screen opens with test data in a desktop browser at phone size | Passed |
+| A document is saved encrypted and shown again | Passed in a desktop browser |
+| Live pages load on Vercel; offline reopening in headless Firefox | Passed on earlier versions only |
+| Reminders, calls, directions, photo and document upload and QR scan on a phone | **Not yet verified** for this version |
 
 ## 7. Limitations and next steps
 
 - No testing with people who have dementia, or with caregivers or clinicians.
-- Offline launch of APK 1.2 has not been verified. Because it loads the live site, it depends on the service worker; packaging the files inside the APK again is the safer release choice.
-- Not yet checked on a phone: reminder delivery offline, automatically timed reminders, denied permission, restart, and manufacturer battery restrictions. Android may delay reminders when exact alarms are not allowed.
-- English only, with no spoken narration. Urdu and audio are the first additions we would make.
-- Content is fixed. Families cannot yet add their own photos, people or tasks.
-- If the app is not opened for 30 days, reminders stop.
-- The APK is debug-signed and installed outside the Play Store.
-- iPhone is not supported.
+- Reminders need the Android app; battery settings can delay them. They stop after 14 days if the app is never opened.
+- Offline launch of the APK is not verified. It loads the live site, so it depends on the service worker.
+- Calling needs a phone with signal; directions need internet and a map app.
+- A person may not remember to open the app or what a button is for. Only testing can show this.
+- English only, with no spoken narration.
+- Up to four people, four things and six daily tasks.
+- The APK is debug-signed. iPhone is not supported.
+- Possible next step: a lock for Setup and the vault, and consent-based location help.
 
 ## 8. Running it
 

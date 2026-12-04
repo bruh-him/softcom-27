@@ -8,7 +8,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: 'My Helper',
-  description: 'A familiar memory and one next step for today.',
+  description: 'Family memories, daily tasks, your things and the way home.',
   manifest: '/manifest.webmanifest',
   icons: { icon: '/icons/icon-192.png', apple: '/icons/icon-192.png' },
 };

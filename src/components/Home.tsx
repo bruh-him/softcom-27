@@ -1,0 +1,189 @@
+'use client';
+import { ChevronRight, Navigation, Phone, QrCode, Settings } from 'lucide-react';
+import Link from 'next/link';
+import QRCode from 'qrcode';
+import { useEffect, useState, type ReactNode } from 'react';
+import { directionsLink, telLink } from '../core/myData';
+import { OPEN_EVENT, takeRequestedScreen } from '../notifications/schedule';
+import { listDocuments, type Doc } from '../shared/documents';
+import { memory } from '../shared/fixtures';
+import { useMyData } from '../shared/useMyData';
+import { DocsArt, FamilyArt, HomeArt, TasksArt, ThingsArt } from './Art';
+import { Panel } from './Panel';
+
+// A fixed public address, so the code also works when shown inside the Android app.
+const ID_PAGE = 'https://softcom-27.vercel.app/id/';
+
+type Open = 'documents' | 'family' | 'habits' | 'places' | 'home' | 'code' | null;
+
+const count = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+function Tile({ art, title, detail, onClick }: { art: ReactNode; title: string; detail: string; onClick: () => void }) {
+  return (
+    <button type="button" className="tile" onClick={onClick}>
+      {art}
+      <strong>{title}</strong>
+      <span>{detail}</span>
+    </button>
+  );
+}
+
+function Empty({ art, text }: { art: ReactNode; text: string }) {
+  return (
+    <div className="empty">
+      {art}
+      <p>{text}</p>
+      <Link className="button" href="/app/setup/">Open setup</Link>
+    </div>
+  );
+}
+
+export function Home() {
+  const { data, loaded } = useMyData();
+  const [open, setOpen] = useState<Open>(null);
+  const [now, setNow] = useState<Date | null>(null);
+  const [qr, setQr] = useState('');
+  const [docs, setDocs] = useState<Doc[] | null>(null);
+  const close = () => setOpen(null);
+  const contact = data.family.find((p) => telLink(p.phone));
+  const contactKey = contact ? `${contact.name}|${contact.relationship}|${contact.phone}` : '';
+  const directions = directionsLink(data.home);
+
+  const habits = [...data.habits].sort((a, b) => a.time.localeCompare(b.time));
+  const time = now ? now.toTimeString().slice(0, 5) : '';
+  const next = habits.find((h) => h.time >= time);
+  const hour = now?.getHours() ?? 9;
+  const greeting = `Good ${hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : 'evening'}`;
+
+  useEffect(() => {
+    setNow(new Date());
+    const timer = setInterval(() => setNow(new Date()), 30000);
+    return () => clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    const show = () => { const wanted = takeRequestedScreen(); if (wanted) setOpen(wanted); };
+    show();
+    window.addEventListener(OPEN_EVENT, show);
+    return () => window.removeEventListener(OPEN_EVENT, show);
+  }, []);
+
+  useEffect(() => {
+    if (!contactKey) { setQr(''); return; }
+    const [name, relationship, phone] = contactKey.split('|');
+    // The details sit after "#", which browsers do not send to the server. The home address is never included.
+    const details = new URLSearchParams({ n: data.name, c: `${name} (${relationship})`, p: phone });
+    QRCode.toDataURL(`${ID_PAGE}#${details}`, { width: 480, margin: 2 }).then(setQr).catch(() => setQr(''));
+  }, [data.name, contactKey]);
+
+  useEffect(() => {
+    if (open === 'documents') listDocuments().then(setDocs).catch(() => setDocs([]));
+  }, [open]);
+
+  return (
+    <div className="home">
+      <header className="top">
+        <div>
+          <p>{now?.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) ?? ' '}</p>
+          <h1>{greeting}{loaded && data.name ? `, ${data.name}` : ''}</h1>
+        </div>
+        <Link className="icon-button" href="/app/setup/" aria-label="Setup"><Settings aria-hidden="true" /></Link>
+      </header>
+
+      <button type="button" className="feature" onClick={() => setOpen('family')}>
+        <FamilyArt className="feature-art" />
+        <span><strong>My family</strong><span>Memories and calls</span></span>
+        <ChevronRight aria-hidden="true" />
+      </button>
+
+      <div className="tiles">
+        <Tile art={<TasksArt />} title="Daily tasks" detail={next ? `Next ${next.time}, ${next.title}` : habits.length ? 'No more today' : 'None yet'} onClick={() => setOpen('habits')} />
+        <Tile art={<ThingsArt />} title="My things" detail={data.places.length ? `${count(data.places.length, 'thing')} saved` : 'Find where it is'} onClick={() => setOpen('places')} />
+        <Tile art={<HomeArt />} title="Take me home" detail="Directions" onClick={() => setOpen('home')} />
+        <Tile art={<DocsArt />} title="Documents" detail="Your vault" onClick={() => setOpen('documents')} />
+      </div>
+
+      <button type="button" className="row" onClick={() => setOpen('code')}>
+        <QrCode aria-hidden="true" />
+        <span><strong>My help code</strong><span>Someone can scan it to call family</span></span>
+        <ChevronRight aria-hidden="true" />
+      </button>
+
+      {open === 'family' && (
+        <Panel title="My family" onClose={close}>
+          {data.family.length === 0 && <Empty art={<FamilyArt />} text="No family added yet." />}
+          {data.family.map((p, i) => {
+            const link = telLink(p.phone);
+            const picture = p.photo || (p.name === memory.person ? memory.photoSrc : '');
+            return (
+              <article className="item" key={i}>
+                {picture && <img src={picture} alt={`A picture with ${p.name}`} />}
+                <div className="person-head">
+                  <span className="initial" aria-hidden="true">{p.name.charAt(0)}</span>
+                  <h3>This is {p.name}, {p.relationship}.</h3>
+                </div>
+                {p.story && <p>{p.story}</p>}
+                {link ? <a className="button" href={link}><Phone aria-hidden="true" />Call {p.name}</a> : <p className="muted">No phone number yet.</p>}
+              </article>
+            );
+          })}
+        </Panel>
+      )}
+      {open === 'habits' && (
+        <Panel title="Daily tasks" onClose={close}>
+          {habits.length === 0 && <Empty art={<TasksArt />} text="No daily tasks yet." />}
+          {habits.map((h, i) => (
+            <article className={`item task${h === next ? ' next' : ''}`} key={i}>
+              <time>{h.time}</time>
+              <div><h3>{h.title}</h3>{h.steps && <p>{h.steps}</p>}</div>
+            </article>
+          ))}
+          {habits.length > 0 && <p className="muted">Not sure if you already did it? Ask your family first, especially for medicine.</p>}
+        </Panel>
+      )}
+      {open === 'places' && (
+        <Panel title="My things" onClose={close}>
+          {data.places.length === 0 && <Empty art={<ThingsArt />} text="No things saved yet." />}
+          {data.places.map((p, i) => (
+            <article className="item" key={i}>
+              {p.photo && <img src={p.photo} alt={p.label} />}
+              <h3>{p.label}</h3>
+              {p.note && <p>{p.note}</p>}
+            </article>
+          ))}
+        </Panel>
+      )}
+      {open === 'home' && (
+        <Panel title="Take me home" onClose={close}>
+          {directions ? (
+            <>
+              <div className="empty"><HomeArt /><p><strong>{data.home}</strong></p></div>
+              <a className="button" href={directions} target="_blank" rel="noreferrer"><Navigation aria-hidden="true" />Show the way</a>
+              <p className="muted">Opens your map. Needs internet.</p>
+            </>
+          ) : <Empty art={<HomeArt />} text="No home address saved yet." />}
+          {contact && <a className="button secondary" href={telLink(contact.phone)!}><Phone aria-hidden="true" />Call {contact.name}</a>}
+        </Panel>
+      )}
+      {open === 'documents' && (
+        <Panel title="Documents" onClose={close}>
+          {docs === null && <p>Opening…</p>}
+          {docs?.length === 0 && <Empty art={<DocsArt />} text="No documents yet." />}
+          {docs?.map((d) => (
+            <article className="item" key={d.id}><h3>{d.label}</h3><img src={d.image} alt={d.label} /></article>
+          ))}
+        </Panel>
+      )}
+      {open === 'code' && (
+        <Panel title="My help code" onClose={close}>
+          {qr ? (
+            <>
+              <img src={qr} alt="QR code with my name and family contact" />
+              <p className="muted">Anyone who scans this sees your first name and your family contact.</p>
+            </>
+          ) : <Empty art={<FamilyArt />} text="Add a family phone number to make your code." />}
+        </Panel>
+      )}
+    </div>
+  );
+}
