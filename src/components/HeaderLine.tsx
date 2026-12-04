@@ -2,27 +2,22 @@
 import { useEffect, useState } from 'react';
 import { profile } from '../shared/fixtures';
 
-/** A short calm line that says what is happening now. */
+/** A still greeting that says who and when. No moving or changing text to chase. */
 export function HeaderLine() {
-  const [lines, setLines] = useState(['Hello.']);
-  const [index, setIndex] = useState(0);
+  const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
-    const build = () => {
-      const now = new Date();
-      const part = now.getHours() < 12 ? 'morning' : now.getHours() < 17 ? 'afternoon' : 'evening';
-      setLines([
-        `Good ${part}, ${profile.firstName}.`,
-        `Today is ${now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}.`,
-        'Take your time. One thing at a time.',
-        'Your family is in the Family box.',
-      ]);
-    };
-    build();
-    const timer = setInterval(() => { build(); setIndex((i) => i + 1); }, 8000);
+    const tick = () => setNow(new Date());
+    tick();
+    const timer = setInterval(tick, 60_000);
     return () => clearInterval(timer);
   }, []);
 
-  const line = lines[index % lines.length];
-  return <p className="headline"><span key={line}>{line}</span></p>;
+  const part = !now ? 'day' : now.getHours() < 12 ? 'morning' : now.getHours() < 17 ? 'afternoon' : 'evening';
+  return (
+    <header className="greeting">
+      <h1>Good {part}, {profile.firstName}</h1>
+      <p>{now ? `Today is ${now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}` : ' '}</p>
+    </header>
+  );
 }

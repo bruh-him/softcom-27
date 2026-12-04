@@ -1,10 +1,11 @@
 'use client';
 import { useRef, useState } from 'react';
 import { family, memory } from '../shared/fixtures';
+import { Icon } from './Icon';
 
 type Which = 'memories' | 'family';
 
-/** Two side tabs. Each opens behind a pair of vault doors. */
+/** Two large buttons. Each opens behind a pair of vault doors. */
 export function Vaults() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [which, setWhich] = useState<Which | null>(null);
@@ -16,8 +17,10 @@ export function Vaults() {
 
   return (
     <>
-      <button type="button" className="tab left" onClick={() => open('memories')}>VAULT</button>
-      <button type="button" className="tab right" onClick={() => open('family')}>FAMILY</button>
+      <div className="doors">
+        <button type="button" className="tile memories" onClick={() => open('memories')}><Icon name="memories" />Memories</button>
+        <button type="button" className="tile family" onClick={() => open('family')}><Icon name="family" />Family</button>
+      </div>
       <dialog ref={dialog} className="vault" onClose={() => setWhich(null)} aria-label={which === 'family' ? 'My family' : 'My memories'}>
         {which && (
           <div className="vault-body" key={which}>

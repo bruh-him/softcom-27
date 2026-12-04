@@ -20,5 +20,5 @@ export function SetupLink() {
     } catch { /* storage unavailable: the link is still there */ }
   }, [router]);
 
-  return show ? <Link className="back" href="/app/setup/">Reminders</Link> : <Link className="back" href="/">Install and download</Link>;
+  return show ? null : <Link className="back" href="/">Download the Android app</Link>;
 }

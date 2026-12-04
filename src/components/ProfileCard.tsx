@@ -25,7 +25,7 @@ export function ProfileCard() {
           {qr ? <img src={qr} alt="QR code with my name and family contact" /> : 'QR code unavailable'}
         </span>
       </button>
-      <p className="flip-hint">{flipped ? 'Scan to help me. Tap for photo.' : 'Tap photo for my QR code'}</p>
+      <p className="flip-hint">{flipped ? 'Scan to help me. Tap for photo.' : 'Tap photo for help code'}</p>
     </div>
   );
 }
