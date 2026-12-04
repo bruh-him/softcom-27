@@ -99,3 +99,12 @@ fieldset { min-width: 0; margin: 0 0 0.875rem; padding: 0 0 0.875rem; border: 0;
 .landing .button { margin-top: 1.25rem; }
 
 @media (prefers-reduced-motion: reduce) { .sheet[open] { animation: none; } * { transition: none !important; } }
+
+/* Plain icons: one colour, no circle behind them. */
+.chip, .chip.blue, .chip.teal, .chip.red, .chip.violet { width: auto; height: auto; background: none; color: var(--primary); }
+.chip.big { width: auto; height: auto; background: none; color: #fff; }
+.chip svg, .tile .chip svg { width: 2.25rem; height: 2.25rem; }
+.chip.big svg { width: 2.75rem; height: 2.75rem; }
+.empty .chip { width: auto; height: auto; }
+.landing > .chip { width: auto; height: auto; background: none; color: var(--primary); }
+.row > svg:first-child { color: var(--primary); }

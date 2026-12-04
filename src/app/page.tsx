@@ -1,11 +1,11 @@
-import { Download, UsersRound } from 'lucide-react';
+import { Download, Users } from 'lucide-react';
 import Link from 'next/link';
 import { apk } from '../shared/release';
 
 export default function DownloadPage() {
   return (
     <div className="landing">
-      <span className="chip"><UsersRound aria-hidden="true" /></span>
+      <span className="chip"><Users aria-hidden="true" /></span>
       <h1>My Helper</h1>
       <p>Family memories, daily tasks, your things and the way home.</p>
       {apk ? (

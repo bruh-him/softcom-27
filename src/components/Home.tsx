@@ -1,5 +1,5 @@
 'use client';
-import { ChevronRight, FolderLock, House, ListChecks, Navigation, Phone, QrCode, Search, Settings, UsersRound } from 'lucide-react';
+import { ChevronRight, File, House, Check, Navigation, Phone, QrCode, Search, Settings, Users } from 'lucide-react';
 import Link from 'next/link';
 import QRCode from 'qrcode';
 import { useEffect, useState, type ReactNode } from 'react';
@@ -90,16 +90,16 @@ export function Home() {
       </header>
 
       <button type="button" className="feature" onClick={() => setOpen('family')}>
-        <span className="chip big"><UsersRound aria-hidden="true" /></span>
+        <span className="chip big"><Users aria-hidden="true" /></span>
         <span><strong>My family</strong><span>Memories and calls</span></span>
         <ChevronRight aria-hidden="true" />
       </button>
 
       <div className="tiles">
-        <Tile art={<span className="chip blue"><ListChecks aria-hidden="true" /></span>} title="Daily tasks" detail={next ? `Next ${next.time}, ${next.title}` : habits.length ? 'No more today' : 'None yet'} onClick={() => setOpen('habits')} />
+        <Tile art={<span className="chip blue"><Check aria-hidden="true" /></span>} title="Daily tasks" detail={next ? `Next ${next.time}, ${next.title}` : habits.length ? 'No more today' : 'None yet'} onClick={() => setOpen('habits')} />
         <Tile art={<span className="chip teal"><Search aria-hidden="true" /></span>} title="My things" detail={data.places.length ? `${count(data.places.length, 'thing')} saved` : 'Find where it is'} onClick={() => setOpen('places')} />
         <Tile art={<span className="chip red"><House aria-hidden="true" /></span>} title="Take me home" detail="Directions" onClick={() => setOpen('home')} />
-        <Tile art={<span className="chip violet"><FolderLock aria-hidden="true" /></span>} title="Documents" detail="Your vault" onClick={() => setOpen('documents')} />
+        <Tile art={<span className="chip violet"><File aria-hidden="true" /></span>} title="Documents" detail="Your vault" onClick={() => setOpen('documents')} />
       </div>
 
       <button type="button" className="row" onClick={() => setOpen('code')}>
@@ -110,7 +110,7 @@ export function Home() {
 
       {open === 'family' && (
         <Panel title="My family" onClose={close}>
-          {data.family.length === 0 && <Empty art={<span className="chip blue"><UsersRound aria-hidden="true" /></span>} text="No family added yet." />}
+          {data.family.length === 0 && <Empty art={<span className="chip blue"><Users aria-hidden="true" /></span>} text="No family added yet." />}
           {data.family.map((p, i) => {
             const link = telLink(p.phone);
             const picture = p.photo || (p.name === memory.person ? memory.photoSrc : '');
@@ -130,7 +130,7 @@ export function Home() {
       )}
       {open === 'habits' && (
         <Panel title="Daily tasks" onClose={close}>
-          {habits.length === 0 && <Empty art={<span className="chip blue"><ListChecks aria-hidden="true" /></span>} text="No daily tasks yet." />}
+          {habits.length === 0 && <Empty art={<span className="chip blue"><Check aria-hidden="true" /></span>} text="No daily tasks yet." />}
           {habits.map((h, i) => (
             <article className={`item task${h === next ? ' next' : ''}`} key={i}>
               <time>{h.time}</time>
@@ -167,7 +167,7 @@ export function Home() {
       {open === 'documents' && (
         <Panel title="Documents" onClose={close}>
           {docs === null && <p>Opening…</p>}
-          {docs?.length === 0 && <Empty art={<span className="chip violet"><FolderLock aria-hidden="true" /></span>} text="No documents yet." />}
+          {docs?.length === 0 && <Empty art={<span className="chip violet"><File aria-hidden="true" /></span>} text="No documents yet." />}
           {docs?.map((d) => (
             <article className="item" key={d.id}><h3>{d.label}</h3><img src={d.image} alt={d.label} /></article>
           ))}
@@ -180,7 +180,7 @@ export function Home() {
               <img src={qr} alt="QR code with my name and family contact" />
               <p className="muted">Anyone who scans this sees your first name and your family contact.</p>
             </>
-          ) : <Empty art={<span className="chip blue"><UsersRound aria-hidden="true" /></span>} text="Add a family phone number to make your code." />}
+          ) : <Empty art={<span className="chip blue"><Users aria-hidden="true" /></span>} text="Add a family phone number to make your code." />}
         </Panel>
       )}
     </div>
