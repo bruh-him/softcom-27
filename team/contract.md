@@ -1,6 +1,6 @@
 # My Helper shared contract
 
-Version 1.2. On December 5, 2026 PKT the operator replaced the chosen-time reminder with automatic times from onboarding. Version 1.1. Adds the installable PWA and the downloadable Android APK. Version 1.0 approvals below still apply to everything unchanged. On December 5, 2026 PKT the operator, acting for both roles, approved v1.1 and moved the work assigned to Codex to Claude. Project operator approved the scope and app-generated alerts on December 5, 2026 PKT. The operator confirmed official release in the project chat and provided the ACM GIKI Inclusion and Accessibility participant brief and submission slides. Submission cutoff is noon PKT. The upload link will follow separately.
+Version 1.3. On December 5, 2026 PKT the operator made the download page Android only. Version 1.2. On December 5, 2026 PKT the operator replaced the chosen-time reminder with automatic times from onboarding. Version 1.1. Adds the installable PWA and the downloadable Android APK. Version 1.0 approvals below still apply to everything unchanged. On December 5, 2026 PKT the operator, acting for both roles, approved v1.1 and moved the work assigned to Codex to Claude. Project operator approved the scope and app-generated alerts on December 5, 2026 PKT. The operator confirmed official release in the project chat and provided the ACM GIKI Inclusion and Accessibility participant brief and submission slides. Submission cutoff is noon PKT. The upload link will follow separately.
 
 ## Outcome
 
@@ -10,7 +10,7 @@ An adult with early-stage dementia who already uses an Android phone can open a 
 
 Use one static Next.js and TypeScript build for two targets: an installable PWA hosted on Vercel and a Capacitor Android package.
 
-**Download page.** The Vercel site offers three clearly labelled actions: open the app, install it as a PWA, and download the Android APK. Show the install button only when the browser offers installation; otherwise give short manual steps, including Add to Home Screen from the Share menu on iPhone. Beside the APK link, state that it is for Android, that Android will warn about installing from outside the Play Store, and which version it is.
+**Download page.** The Vercel site is aimed at Android phones. Its one main action downloads the Android APK, with a note that reminders are included, the version, the Android warning about installing from outside the Play Store, and removing an older copy first. A smaller link previews the app in the browser and says it has no reminders. The page has no install button and no iPhone instructions.
 
 **PWA.** Provide a web app manifest, icons, and a service worker. After one successful online visit, the memory and routine views, including the fictional photo and audio, open offline and completion still saves. A new deployment must not leave an installed copy permanently on old files. The PWA does not schedule closed-app reminders; it says that reminders need the Android app.
 
