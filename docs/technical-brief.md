@@ -43,11 +43,11 @@ Opening the app tops the schedule up. Tapping a notification opens the matching 
 
 ## 3. Design decisions
 
-- One home screen: a large "My family" card, four illustrated tiles and the help code. No hidden gestures or moving text.
+- One home screen: a large "My family" card, four icon tiles and the help code. No hidden gestures or moving text.
 - Details open in a sheet from the bottom, closed by its button or a tap outside.
 - Every action has a text label; pictures support the words and do not replace them.
-- Flat vector illustrations drawn for this project.
-- Forest green on cream for contrast; large touch targets; visible keyboard focus.
+- A distinct icon and colour for each section (Lucide icons), and one illustration drawn for this project.
+- "Ocean Calm" colours: navy text on near-white, with blue and brick-red accents; large touch targets; visible keyboard focus.
 - Atkinson Hyperlegible typeface. Reduced-motion settings turn off animation.
 - No quiz, score or timer.
 - Setup is separate from everyday use, grouped into collapsible sections.
