@@ -1,7 +1,7 @@
 # core handoff
-Implementation commit (before this note) / branch:
-Contract version / files changed:
-Reproduce with synthetic data:
-Command -> exit code -> observed result:
-Untested / failures / fallback:
-Next owner / decision needed:
+Implementation commit (before this note) / branch: `7d93f93895638cc88ff9f05e06acf247a2c967f5` / `core/logic`, branched from approved main `605af51`. Local only, not pushed.
+Contract version / files changed: v1.0 plus the five agreed decisions (unknown ID checked before date; `isRoutineDone` false for impossible dates or no match; drop only bad saved entries; last successful call wins; inputs never mutated). Files: `src/core/routine.ts`, `tests/core/routine.test.ts`.
+Reproduce with synthetic data: inline routines `check-mint` and `water-fern`. Contract example passes byte for byte: `{"ok":true,"state":{"version":1,"completedOnByRoutineId":{"check-mint":"2026-12-05"}}}`, and `2026-12-06` reads `false`.
+Command -> exit code -> observed result: `node --test tests/core/routine.test.ts` on Node v24.18.0 -> 0 -> 15 tests, 15 pass, 0 fail, no warnings. Deliberately broken copies (no leap year, no month length, no version check, keeping bad entries, mutating the input, date before ID, no date check in `isRoutineDone`) each fail the suite.
+Untested / failures / fallback: Node 22.18 itself, `tsc` type check, and Next.js build not run. Local types in `routine.ts` stand in for `src/shared/contracts.ts`, which does not exist yet. The test imports `../../src/core/routine.ts` with its extension, so if `tests/` is type-checked, tsconfig needs `allowImportingTsExtensions` or the folder excluded. Storage fallback, notifications, and UI are outside core.
+Next owner / decision needed: Codex adds `src/shared/contracts.ts`; I then switch to a type-only import and rerun. Operator approval needed before pushing `core/logic`.
