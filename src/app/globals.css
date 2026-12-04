@@ -108,3 +108,9 @@ fieldset { min-width: 0; margin: 0 0 0.875rem; padding: 0 0 0.875rem; border: 0;
 .empty .chip { width: auto; height: auto; }
 .landing > .chip { width: auto; height: auto; background: none; color: var(--primary); }
 .row > svg:first-child { color: var(--primary); }
+
+/* Central family circle. */
+.home .orb { display: flex; flex-direction: column; align-items: center; padding: 0; border: 0; background: none; cursor: pointer; }
+.orb img { width: min(58%, 12.5rem); aspect-ratio: 1; margin-bottom: 0.5rem; padding: 0.35rem; border: 3px solid var(--primary); border-radius: 50%; box-shadow: var(--shadow); }
+.orb strong { font-size: 1.4rem; line-height: 1.25; }
+.orb span { color: var(--muted); font-size: 0.95rem; }

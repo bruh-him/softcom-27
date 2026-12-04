@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<circle cx="100" cy="100" r="100" fill="#e3eefb"/>
+<circle cx="154" cy="46" r="13" fill="#f2c14e"/>
+<clipPath id="c"><circle cx="100" cy="100" r="100"/></clipPath>
+<g clip-path="url(#c)">
+<path d="M14 200v-44c0-21 16-35 37-35s37 14 37 35v44z" fill="#7fa3d1"/>
+<circle cx="51" cy="94" r="24" fill="#e8b996"/>
+<path d="M27 94c0-18 10-28 24-28s26 10 24 27c-11 0-21-5-26-14-4 9-11 14-22 15z" fill="#ffffff"/>
+<path d="M112 200v-48c0-22 17-37 39-37s39 15 39 37v48z" fill="#10243e"/>
+<circle cx="151" cy="87" r="25" fill="#c98f6b"/>
+<path d="M124 92c-4-23 10-35 28-35s29 12 24 37c-5-3-7-10-8-16-11 8-26 10-37 6-1 4-3 7-7 8z" fill="#4a2f23"/>
+<path d="M60 200v-40c0-22 18-36 40-36s40 14 40 36v40z" fill="#c4604a"/>
+<circle cx="100" cy="102" r="22" fill="#e8b996"/>
+<path d="M78 100c0-16 10-25 23-25 12 0 22 8 21 23-10 1-20-3-25-10-4 7-11 11-19 12z" fill="#5b3a29"/>
+<path d="M42 96q3 4 7 0M56 96q3 4 7 0M45 106q6 5 12 0M91 105q3 4 7 0M105 105q3 4 7 0M93 115q7 6 14 0M140 89q3 4 7 0M156 89q3 4 7 0M144 100q7 5 14 0" fill="none" stroke="#10243e" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+</svg>

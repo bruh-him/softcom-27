@@ -89,10 +89,10 @@ export function Home() {
         <Link className="icon-button" href="/app/setup/" aria-label="Setup"><Settings aria-hidden="true" /></Link>
       </header>
 
-      <button type="button" className="feature" onClick={() => setOpen('family')}>
-        <span className="chip big"><Users aria-hidden="true" /></span>
-        <span><strong>My family</strong><span>Memories and calls</span></span>
-        <ChevronRight aria-hidden="true" />
+      <button type="button" className="orb" onClick={() => setOpen('family')}>
+        <img src="/media/family.svg" alt="" />
+        <strong>My family</strong>
+        <span>Memories and calls</span>
       </button>
 
       <div className="tiles">

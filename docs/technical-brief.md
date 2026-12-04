@@ -23,7 +23,7 @@ Interaction is by touch and sight, in plain English.
 | Part of the screen | What it does |
 | --- | --- |
 | Header | Today's date, a greeting and the Setup button |
-| My family (large card) | For each person: a picture together, "This is Sara, your daughter", a memory and a Call button |
+| My family (central circle) | For each person: a picture together, "This is Sara, your daughter", a memory and a Call button |
 | Daily tasks (tile) | Tasks a family member set up, each with its time and what to do |
 | My things (tile) | Photos and notes showing where things are kept |
 | Take me home (tile) | Shows the home address and opens directions in the phone's map |
@@ -43,7 +43,7 @@ Opening the app tops the schedule up. Tapping a notification opens the matching 
 
 ## 3. Design decisions
 
-- One home screen: a large "My family" card, four icon tiles and the help code. No hidden gestures or moving text.
+- One home screen: a central "My family" circle, four icon tiles and the help code. No hidden gestures or moving text.
 - Details open in a sheet from the bottom, closed by its button or a tap outside.
 - Every action has a text label; pictures support the words and do not replace them.
 - A distinct icon and colour for each section (Lucide icons), and one illustration drawn for this project.
