@@ -1,21 +1,18 @@
-import Link from 'next/link';
+import { HomeStage } from '../../components/HomeStage';
 import { HeaderLine } from '../../components/HeaderLine';
-import { Icon } from '../../components/Icon';
-import { ProfileCard } from '../../components/ProfileCard';
 import { RoutineCard } from '../../components/RoutineCard';
 import { SetupLink } from '../../components/SetupLink';
-import { Vaults } from '../../components/Vaults';
+import { TasksBar } from '../../components/TasksBar';
 
 export default function Home() {
   return (
-    <>
+    <div className="home">
+      <h1 className="sr-only">My Helper</h1>
       <HeaderLine />
-      <ProfileCard />
-      <Vaults />
-      <h2>Today’s task</h2>
-      <section className="tasks"><RoutineCard compact /></section>
-      <Link className="button secondary" href="/app/setup/"><Icon name="bell" />Reminder settings</Link>
+      <HomeStage />
+      <TasksBar />
+      <section className="tasks" aria-label="Today’s tasks"><RoutineCard compact /></section>
       <SetupLink />
-    </>
+    </div>
   );
 }
