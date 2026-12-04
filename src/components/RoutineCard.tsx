@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { isAndroidApp, stopForToday } from '../notifications/reminders';
 import { completeRoutine, isRoutineDone, readRoutineState } from '../core/routine';
 import type { RoutineState } from '../shared/contracts';
 import { routines } from '../shared/fixtures';
@@ -38,6 +39,7 @@ export function RoutineCard() {
     if (!result.ok) return;
     setDate(now);
     setState(result.state);
+    if (isAndroidApp()) stopForToday(now).catch(() => {});
     try { localStorage.setItem(KEY, JSON.stringify(result.state)); } catch { setStorageFailed(true); }
   }
 

@@ -10,7 +10,7 @@
     "build": "next build && node scripts/build-sw.mjs",
     "preview": "node scripts/preview.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/core/routine.test.ts"
+    "test": "node --test tests/core/*.test.ts"
   },
   "dependencies": {
     "@capacitor/android": "9.1.0",
