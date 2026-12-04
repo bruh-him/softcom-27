@@ -1,0 +1,4 @@
+/.agents/skills/** -text
+/.claude/skills/** -text
+/AGENTS.md text eol=lf
+/CLAUDE.md text eol=lf
