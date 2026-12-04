@@ -12,3 +12,4 @@ img { width: 100%; height: auto; border-radius: 1rem; }
 .note { border-left: 4px solid var(--line); padding-left: 0.75rem; font-size: 1rem; }
 .back { color: var(--accent); display: inline-block; padding: 0.5rem 0; }
 :focus-visible { outline: 3px solid #b8620a; outline-offset: 3px; }
+.time { font: inherit; padding: 0.5rem; margin-left: 0.5rem; min-height: 3rem; }

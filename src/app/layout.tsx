@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
+import { NativeBridge } from '../components/NativeBridge';
 import { ServiceWorker } from '../components/ServiceWorker';
 import './globals.css';
 
@@ -17,6 +18,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <main>{children}</main>
         <ServiceWorker />
+        <NativeBridge />
       </body>
     </html>
   );
