@@ -20,3 +20,18 @@ export const routines: Routine[] = [
     minuteLocal: 0,
   },
 ];
+
+// Fictional person and number. Never replace these with real details in the repository.
+export const profile = {
+  firstName: 'Amina',
+  photoSrc: '/media/profile.svg',
+  photoAlt: 'Drawing of an older woman smiling',
+  contactName: 'Sara (daughter)',
+  contactPhone: '0300 0000000',
+};
+
+export const family = [
+  { name: 'Sara', relationship: 'your daughter' },
+  { name: 'Bilal', relationship: 'your son' },
+  { name: 'Hana', relationship: 'your granddaughter' },
+];

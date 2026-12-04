@@ -1,5 +1,6 @@
 {
   "appId": "com.softcom27.myhelper",
   "appName": "My Helper",
-  "webDir": "out"
+  "webDir": "out",
+  "server": { "url": "https://softcom-27.vercel.app" }
 }

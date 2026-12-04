@@ -14,7 +14,7 @@ function today(): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
-export function RoutineCard() {
+export function RoutineCard({ compact = false }: { compact?: boolean }) {
   const routine = routines[0];
   const [state, setState] = useState<RoutineState | null>(null);
   const [date, setDate] = useState('');
@@ -47,7 +47,7 @@ export function RoutineCard() {
 
   return (
     <>
-      <h1>{routine.label}</h1>
+      {compact ? <h3>{routine.label}</h3> : <h1>{routine.label}</h1>}
       <p>{routine.instruction}</p>
       <div aria-live="polite">
         {done ? <p><strong>Done for today.</strong></p> : (
@@ -55,7 +55,7 @@ export function RoutineCard() {
         )}
         {storageFailed && <p className="note">This device cannot save. Your tick will reset when you leave this screen.</p>}
       </div>
-      <Link className="button secondary" href="/app/memories/">See the memory</Link>
+      {!compact && <Link className="button secondary" href="/app/memories/">See the memory</Link>}
     </>
   );
 }
