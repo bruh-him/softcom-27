@@ -1,0 +1,22 @@
+// Synthetic data only. No real person is described.
+import type { MemoryCard, Routine } from './contracts';
+
+export const memory: MemoryCard = {
+  id: 'memory-mint',
+  person: 'Sara',
+  relationship: 'your daughter',
+  story: 'You and Sara planted the mint together by the kitchen window.',
+  photoSrc: '/media/mint-memory.svg',
+  photoAlt: 'Drawing of two people beside a pot of mint on a sunny windowsill',
+};
+
+export const routines: Routine[] = [
+  {
+    id: 'check-mint',
+    label: 'Check the mint',
+    instruction: 'Go to the kitchen window. Touch the soil. If it is dry, give the mint some water.',
+    memoryId: 'memory-mint',
+    hourLocal: 9,
+    minuteLocal: 0,
+  },
+];

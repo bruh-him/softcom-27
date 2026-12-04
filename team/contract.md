@@ -1,6 +1,6 @@
 # My Helper shared contract
 
-Version 1.0. Project operator approved the scope and app-generated alerts on December 5, 2026 PKT. The operator confirmed official release in the project chat and provided the ACM GIKI Inclusion and Accessibility participant brief and submission slides. Submission cutoff is noon PKT. The upload link will follow separately.
+Version 1.1. Adds the installable PWA and the downloadable Android APK. Version 1.0 approvals below still apply to everything unchanged. On December 5, 2026 PKT the operator, acting for both roles, approved v1.1 and moved the work assigned to Codex to Claude. Project operator approved the scope and app-generated alerts on December 5, 2026 PKT. The operator confirmed official release in the project chat and provided the ACM GIKI Inclusion and Accessibility participant brief and submission slides. Submission cutoff is noon PKT. The upload link will follow separately.
 
 ## Outcome
 
@@ -8,7 +8,15 @@ An adult with early-stage dementia who already uses an Android phone can open a 
 
 ## Platform and alerts
 
-Use one static Next.js and TypeScript build for a public web demo and a Capacitor Android package. The Android app schedules one opt-in, recurring local notification at the chosen local time. The notification opens the matching routine. Use Capacitor Local Notifications and handle denied permissions, unavailable exact timing, duplicate schedules, and disabled reminders. Ask permission only during reminder setup. A supported Android test device must receive an app notification with the app closed and offline, after permission is granted. Force-stop and OEM battery restrictions are separate test cases. The hosted web demo shows foreground preview and identifies device alerts as Android-only.
+Use one static Next.js and TypeScript build for two targets: an installable PWA hosted on Vercel and a Capacitor Android package.
+
+**Download page.** The Vercel site offers three clearly labelled actions: open the app, install it as a PWA, and download the Android APK. Show the install button only when the browser offers installation; otherwise give short manual steps, including Add to Home Screen from the Share menu on iPhone. Beside the APK link, state that it is for Android, that Android will warn about installing from outside the Play Store, and which version it is.
+
+**PWA.** Provide a web app manifest, icons, and a service worker. After one successful online visit, the memory and routine views, including the fictional photo and audio, open offline and completion still saves. A new deployment must not leave an installed copy permanently on old files. The PWA does not schedule closed-app reminders; it says that reminders need the Android app.
+
+**Android alerts.** The Android app schedules one opt-in, recurring local notification at the chosen local time. The notification opens the matching routine. Use Capacitor Local Notifications and handle denied permissions, unavailable exact timing, duplicate schedules, and disabled reminders. Ask permission only during reminder setup. A supported Android test device must receive an app notification with the app closed and offline, after permission is granted. Force-stop and OEM battery restrictions are separate test cases. The APK does not depend on the service worker.
+
+**Separate storage.** The PWA and the APK each keep their own completion and reminder data on the device. Nothing syncs between them.
 
 ## Functional API
 
@@ -31,6 +39,6 @@ Example: completing `check-mint` on `2026-12-05` from an empty state yields `{"o
 
 ## Ownership and release
 
-Codex owns UI, integration, native notification adapter and Android packaging, web deployment, and release evidence. Codex is the single owner of shared types, fixture, dependencies, and lockfile. No migrations are planned. Claude owns routine logic and functional tests. The Claude operator should review this contract at clone time and raise mismatches before changing the interface. Both operators must approve contract changes and update fixtures and tests together.
+Claude now owns UI, integration, the PWA manifest and service worker, the download page, the native notification adapter and Android packaging, the APK build and its hosting, web deployment, and release evidence. Where this file or team/ui.md says Codex, read Claude. Codex is the single owner of shared types, fixture, dependencies, and lockfile. No migrations are planned. Claude owns routine logic and functional tests. The Claude operator should review this contract at clone time and raise mismatches before changing the interface. Both operators must approve contract changes and update fixtures and tests together.
 
-Use the same approved main SHA before branching. Keep the project operator’s approval for feature publication, merges, deployment, and final push. Submit the source link, deployed solution, brief technical document, and 5–10 minute walkthrough. Verify the hosted web URL and Android notification evidence separately.
+Use the same approved main SHA before branching. Keep the project operator’s approval for feature publication, merges, deployment, and final push. Submit the source link, deployed solution, brief technical document, and 5–10 minute walkthrough. Verify separately, on the exact release candidate: the hosted Vercel URL, PWA installation and offline launch, the APK download and installation from that URL, and Android notification evidence. Record any item not verified. Publish no signing keys or keystore passwords in the repository.

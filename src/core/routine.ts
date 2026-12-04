@@ -1,13 +1,9 @@
 // Routine completion logic (contract v1.0). Pure functions: no storage, clock or notifications.
 // The caller supplies the local calendar date as YYYY-MM-DD.
 
-// Local structural types until Codex adds src/shared/contracts.ts.
-// Then replace these with: import type { Routine, RoutineState, CompletionResult } from '../shared/contracts';
-type RoutineState = { version: 1; completedOnByRoutineId: Record<string, string> };
-type CompletionResult =
-  | { ok: true; state: RoutineState }
-  | { ok: false; error: 'unknown_routine' | 'invalid_local_date' };
-type RoutineRef = { id: string };
+import type { Routine, RoutineState, CompletionResult } from '../shared/contracts';
+
+type RoutineRef = Pick<Routine, 'id'>;
 
 const DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
 
