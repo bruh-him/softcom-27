@@ -20,6 +20,7 @@ export default function DownloadPage() {
         <p className="muted">The Android app is not available to download yet.</p>
       )}
       <p><Link className="back" href="/app/">Preview in the browser</Link></p>
+      <p className="muted">This demo uses made-up people and pictures.</p>
     </div>
   );
 }

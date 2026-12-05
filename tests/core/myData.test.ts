@@ -1,15 +1,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { emptyData, directionsLink, readMyData, telLink } from '../../src/core/myData.ts';
+import { demoData, directionsLink, readMyData, telLink } from '../../src/core/myData.ts';
 
-test('missing or damaged storage gives an empty profile', () => {
-  for (const raw of [null, '', 'nope', '{}', '{"version":2}']) assert.deepEqual(readMyData(raw), emptyData());
-  assert.deepEqual(emptyData().family, []);
-  assert.equal(emptyData().name, '');
+test('missing or damaged storage gives the made-up demo with no numbers or address', () => {
+  for (const raw of [null, '', 'nope', '{}', '{"version":2}']) assert.deepEqual(readMyData(raw), demoData());
+  assert.ok(demoData().family.every((p) => p.phone === ''));
+  assert.equal(demoData().home, '');
 });
 
 test('saved details survive a round trip', () => {
-  const data = { ...emptyData(), home: '1 Example Road', places: [{ label: 'Keys', note: 'Blue bowl', photo: 'data:image/jpeg;base64,AAAA' }] };
+  const data = { ...demoData(), home: '1 Example Road', places: [{ label: 'Keys', note: 'Blue bowl', photo: 'data:image/jpeg;base64,AAAA' }] };
   assert.deepEqual(readMyData(JSON.stringify(data)), data);
 });
 

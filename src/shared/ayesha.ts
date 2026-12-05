@@ -27,22 +27,13 @@ const face = (x: number, skin: string, hair: string, shirt: string) =>
 const together = (hair: string, shirt: string) =>
   `<rect width="640" height="400" fill="${SOFT}"/><circle cx="560" cy="70" r="38" fill="${SUN}"/>${face(210, '#e8b996', '#d8d8d2', ACCENT)}${face(430, '#c98f6b', hair, shirt)}`;
 
-// Each thing sits on a soft round backdrop with a shadow, so it reads as an object.
-const thing = (shape: string) => `<rect width="640" height="400" fill="${SOFT}"/><circle cx="320" cy="195" r="165" fill="#fff"/><ellipse cx="320" cy="322" rx="135" ry="14" fill="#c9d9ef"/>${shape}`;
+const thing = (shape: string) => `<rect width="640" height="400" fill="${SOFT}"/><rect y="300" width="640" height="100" fill="#c9d9ef"/>${shape}`;
 
 const THINGS = {
-  keys: `<g transform="rotate(-18 320 200)"><circle cx="250" cy="170" r="52" fill="none" stroke="#8ba3c4" stroke-width="12"/>` +
-    `<path d="M300 196h150v26h-22v28h-30v-28h-20v20h-28v-20h-50z" fill="${SUN}"/><circle cx="276" cy="209" r="52" fill="${SUN}"/><circle cx="262" cy="209" r="15" fill="#fff"/>` +
-    `<path d="M232 218l-40 62" stroke="${BLUE}" stroke-width="10"/><rect x="145" y="262" width="72" height="62" rx="18" fill="${ACCENT}"/></g>`,
-  glasses: `<path d="M168 190q-28-62 22-78M472 190q28-62-22-78" fill="none" stroke="${INK}" stroke-width="14" stroke-linecap="round"/>` +
-    `<g fill="#bcd6f5" stroke="${INK}" stroke-width="16"><rect x="160" y="172" width="140" height="112" rx="50"/><rect x="340" y="172" width="140" height="112" rx="50"/></g>` +
-    `<path d="M300 208q20-22 40 0" fill="none" stroke="${INK}" stroke-width="14"/><path d="M188 210q14-20 38-20M368 210q14-20 38-20" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>`,
-  medicine: `<rect x="230" y="72" width="130" height="48" rx="12" fill="${INK}"/><rect x="205" y="112" width="180" height="206" rx="34" fill="${ACCENT}"/>` +
-    `<rect x="205" y="165" width="180" height="100" fill="#fff"/><path d="M295 185v60M265 215h60" stroke="${ACCENT}" stroke-width="22" stroke-linecap="round"/>` +
-    `<g transform="rotate(-35 430 270)"><rect x="380" y="248" width="106" height="46" rx="23" fill="${SUN}"/><path d="M433 248h30a23 23 0 010 46h-30z" fill="${BLUE}"/></g>`,
-  wallet: `<rect x="200" y="98" width="190" height="90" rx="12" fill="${SUN}" transform="rotate(-8 295 143)"/><rect x="235" y="105" width="190" height="90" rx="12" fill="#7fa3d1" transform="rotate(5 330 150)"/>` +
-    `<rect x="170" y="145" width="300" height="172" rx="30" fill="${BLUE}"/><rect x="186" y="161" width="268" height="140" rx="20" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="10 10"/>` +
-    `<rect x="372" y="196" width="112" height="72" rx="24" fill="${INK}"/><circle cx="408" cy="232" r="14" fill="${SUN}"/>`,
+  keys: `<circle cx="230" cy="200" r="70" fill="none" stroke="${ACCENT}" stroke-width="34"/><path d="M300 200h210M440 200v60M500 200v45" stroke="${ACCENT}" stroke-width="34" stroke-linecap="round" fill="none"/>`,
+  glasses: `<g fill="none" stroke="${INK}" stroke-width="22"><circle cx="210" cy="220" r="80"/><circle cx="430" cy="220" r="80"/><path d="M290 205q30-30 60 0M130 210L80 140M510 210l50-70"/></g>`,
+  medicine: `<rect x="180" y="110" width="280" height="200" rx="26" fill="#fff" stroke="${BLUE}" stroke-width="14"/><path d="M320 160v100M270 210h100" stroke="${ACCENT}" stroke-width="34" stroke-linecap="round"/>`,
+  wallet: `<rect x="160" y="130" width="320" height="190" rx="30" fill="${INK}"/><rect x="370" y="195" width="130" height="62" rx="20" fill="${SUN}"/>`,
 };
 
 export async function ayeshaData(): Promise<MyData> {
