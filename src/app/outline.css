@@ -84,3 +84,58 @@ h1.wordmark { font-size: clamp(2.5rem, 12vw, 6rem); }
 
 /* Inside the Android app there is nothing to download. */
 .native .get-app { display: none; }
+
+/* Compact sizing: smaller cards, icons and type. Buttons stay easy to tap. */
+.tile { padding: 0.8rem; }
+.chip svg, .tile .chip svg { width: 1.75rem; height: 1.75rem; }
+.tile .chip { margin-bottom: 0.35rem; }
+.tile strong { font-size: 1rem; }
+.tile span { font-size: 0.875rem; }
+.orb img { width: min(46%, 10rem); }
+.orb strong { font-size: 1.2rem; }
+.row { padding: 0.7rem 0.9rem; }
+.sheet-head { padding: 0.7rem 1rem; }
+.sheet-head h2 { font-size: 1.15rem; }
+.sheet-head .icon-button { width: 2.75rem; height: 2.75rem; }
+.sheet-body { padding: 0 1rem 1rem; font-size: 0.95rem; }
+.item { margin-bottom: 0.6rem; padding: 0.65rem 0.75rem; }
+.item h3 { font-size: 1rem; }
+.item p { font-size: 0.9rem; line-height: 1.4; }
+.thing { display: flex; align-items: center; gap: 0.75rem; }
+.thing img { width: 5rem; height: 3.25rem; flex: none; margin: 0; object-fit: cover; border-radius: 0.5rem; }
+.task { align-items: center; gap: 0.7rem; }
+.task time { padding: 0.1rem 0.5rem; font-size: 0.875rem; }
+.task.next { border-width: 2px; }
+.empty .chip svg { width: 2rem; height: 2rem; }
+
+@media (min-width: 56rem) {
+  main:has(.home) { max-width: 58rem; padding-top: 1.5rem; }
+  .home { gap: 0.875rem; align-content: start; grid-template-rows: auto auto auto; }
+  .home > .top h1 { font-size: 1.75rem; }
+  .home > .orb { padding: 1.25rem; }
+  .home > .orb img { width: min(60%, 11rem); }
+  .home > .orb strong { font-size: 1.35rem; }
+  .home > .orb span { font-size: 0.95rem; }
+  .home > .tiles { gap: 0.875rem; }
+  .home > .tiles .tile { min-height: 7.5rem; padding: 1rem 1.1rem; }
+  .home > .tiles .tile .chip svg { width: 1.75rem; height: 1.75rem; }
+  .home > .tiles .tile strong { font-size: 1.1rem; }
+  .home > .tiles .tile span { font-size: 0.9rem; }
+  .home > .row { padding: 0.8rem 1.1rem; }
+  .sheet:has(.thing), .sheet:has(.task) { width: min(30rem, 92vw); }
+  .sheet-body:has(> .thing), .sheet-body:has(> .task) { display: block; }
+}
+
+/* The family picture flips over to the help code. */
+.home .orb { perspective: 60rem; touch-action: pan-y; user-select: none; }
+.orb .faces { display: grid; width: 100%; color: inherit; font-size: inherit; transform-style: preserve-3d; transition: transform 0.6s; }
+.orb.flipped .faces { transform: rotateY(180deg); }
+.orb .face { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; justify-content: center; color: inherit; font-size: inherit; text-align: center; backface-visibility: hidden; }
+.orb .back { transform: rotateY(180deg); }
+.orb .back img { border-radius: 0.5rem; padding: 0; }
+.turn { align-self: center; min-height: 2.75rem; padding: 0 1rem; border: 0; background: none; color: var(--primary); font: inherit; font-size: 0.9rem; text-decoration: underline; cursor: pointer; }
+@media (min-width: 56rem) {
+  .home { grid-template-areas: 'top top' 'family tiles' 'turn tiles'; row-gap: 0.25rem; }
+  .home > .turn { grid-area: turn; justify-self: center; }
+  .home > .tiles .tile { min-height: 8.5rem; }
+}

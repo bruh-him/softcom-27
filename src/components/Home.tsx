@@ -1,8 +1,8 @@
 'use client';
-import { ChevronRight, File, House, Check, Navigation, Phone, QrCode, Settings, Users } from 'lucide-react';
+import { File, House, Check, Navigation, Phone, Settings, Users } from 'lucide-react';
 import Link from 'next/link';
 import QRCode from 'qrcode';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { directionsLink, telLink } from '../core/myData';
 import { OPEN_EVENT, takeRequestedScreen } from '../notifications/schedule';
 import { listDocuments, type Doc } from '../shared/documents';
@@ -56,6 +56,9 @@ export function Home() {
   const [qr, setQr] = useState('');
   const [docs, setDocs] = useState<Doc[] | null>(null);
   const [zoom, setZoom] = useState(15);
+  const [flipped, setFlipped] = useState(false);
+  const swipeFrom = useRef<number | null>(null);
+  const swiped = useRef(false);
   const close = () => setOpen(null);
   const contact = data.family.find((p) => telLink(p.phone));
   const contactKey = contact ? `${contact.name}|${contact.relationship}|${contact.phone}` : '';
@@ -68,6 +71,14 @@ export function Home() {
   const next = habits.find((h) => h.time >= time);
   const hour = now?.getHours() ?? 9;
   const greeting = `Good ${hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : 'evening'}`;
+
+  // The family picture turns over to the help code every 5 seconds. It stays still while a
+  // screen is open, and for people who have asked their device for less movement.
+  useEffect(() => {
+    if (open || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = setTimeout(() => setFlipped((f) => !f), 5000);
+    return () => clearTimeout(timer);
+  }, [open, flipped]);
 
   useEffect(() => {
     setNow(new Date());
@@ -104,10 +115,31 @@ export function Home() {
         <Link className="icon-button" href="/app/setup/" aria-label="Setup"><Settings aria-hidden="true" /></Link>
       </header>
 
-      <button type="button" className="orb" onClick={() => setOpen('family')}>
-        <img src="/media/user.svg" alt="" />
-        <strong>My family</strong>
-        <span>Memories and calls</span>
+      <button
+        type="button"
+        className={`orb${flipped ? ' flipped' : ''}`}
+        onPointerDown={(e) => { swipeFrom.current = e.clientX; swiped.current = false; }}
+        onPointerUp={(e) => {
+          if (swipeFrom.current !== null && Math.abs(e.clientX - swipeFrom.current) > 40) { swiped.current = true; setFlipped((f) => !f); }
+          swipeFrom.current = null;
+        }}
+        onClick={() => { if (!swiped.current) setOpen(flipped ? 'code' : 'family'); swiped.current = false; }}
+      >
+        <span className="faces">
+          <span className="face" aria-hidden={flipped}>
+            <img src="/media/user.svg" alt="" draggable={false} />
+            <strong>My family</strong>
+            <span>Memories and calls</span>
+          </span>
+          <span className="face back" aria-hidden={!flipped}>
+            {qr ? <img src={qr} alt="" draggable={false} /> : <span>Add a family phone number to make your code.</span>}
+            <strong>My help code</strong>
+            <span>Someone can scan it to call family</span>
+          </span>
+        </span>
+      </button>
+      <button type="button" className="turn" onClick={() => setFlipped((f) => !f)}>
+        {flipped ? 'Show my family' : 'Show my help code'}
       </button>
 
       <div className="tiles">
@@ -116,12 +148,6 @@ export function Home() {
         <Tile art={<span className="chip red"><House aria-hidden="true" /></span>} title="Take me home" detail="Directions" onClick={() => setOpen('home')} />
         <Tile art={<span className="chip violet"><File aria-hidden="true" /></span>} title="Documents" detail="Your vault" onClick={() => setOpen('documents')} />
       </div>
-
-      <button type="button" className="row" onClick={() => setOpen('code')}>
-        <QrCode aria-hidden="true" />
-        <span><strong>My help code</strong><span>Someone can scan it to call family</span></span>
-        <ChevronRight aria-hidden="true" />
-      </button>
 
       {open === 'family' && (
         <Panel title="My family" onClose={close}>
@@ -159,10 +185,9 @@ export function Home() {
         <Panel title="My things" onClose={close}>
           {data.places.length === 0 && <Empty art={<span className="chip teal"><ThingsIcon /></span>} text="No things saved yet." />}
           {data.places.map((p, i) => (
-            <article className="item" key={i}>
+            <article className="item thing" key={i}>
               {p.photo && <img src={p.photo} alt={p.label} />}
-              <h3>{p.label}</h3>
-              {p.note && <p>{p.note}</p>}
+              <div><h3>{p.label}</h3>{p.note && <p>{p.note}</p>}</div>
             </article>
           ))}
         </Panel>
