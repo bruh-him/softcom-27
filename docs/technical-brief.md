@@ -26,7 +26,7 @@ Interaction is by touch and sight, in plain English.
 | My family (central circle) | For each person: a picture together, "This is Sara, your daughter", a memory and a Call button |
 | Daily tasks (tile) | Tasks a family member set up, each with its time and what to do |
 | My things (tile) | Photos and notes showing where things are kept |
-| Take me home (tile) | Shows the home address and opens directions in the phone's map |
+| Take me home (tile) | Shows the home address on a zoomable map and opens directions in the phone's map |
 | Documents (tile) | Pictures of documents in the vault |
 | My help code | A QR code someone else can scan |
 | Setup (gear button) | For a family member: people, tasks, things, address, documents |
@@ -87,7 +87,7 @@ The current test APK loads the live site inside the app, so web changes arrive w
 - Setup and the vault have no separate password beyond signing in.
 - Fingerprint sign-in is not yet tested on a real device. In the app, the fingerprint check is made by the app before it reads the token; the token is not itself locked to the fingerprint.
 - Notification text (names, task and item names) can be visible on a locked phone.
-- No location tracking. We chose not to follow the person's movements; "Take me home" opens the map only when tapped, sending the saved address to Google Maps.
+- No location tracking. We chose not to follow the person's movements; "Take me home" shows a map only when opened, sending the saved address to Google Maps.
 - **The help code is readable by anyone who scans it.** Its details travel after "#" in the link, which browsers do not send to the server. A real deployment would need consent.
 - It is not a medical device or an emergency service.
 - No AI model runs inside the product. AI coding assistance (Claude) was used to build it.

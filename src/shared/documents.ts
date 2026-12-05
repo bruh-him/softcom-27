@@ -34,7 +34,7 @@ export async function addDocument(label: string, image: string): Promise<void> {
   const db = await database();
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await key(db), new TextEncoder().encode(image));
-  await done(store(db, 'docs', 'readwrite').put({ id: Date.now(), label, iv, data } satisfies Row));
+  await done(store(db, 'docs', 'readwrite').put({ id: Date.now() + Math.random(), label, iv, data } satisfies Row));
 }
 
 export async function listDocuments(): Promise<Doc[]> {

@@ -5,14 +5,25 @@ import { isDemoAccount } from '../core/account';
 import { emptyData, readMyData } from '../core/myData';
 import { isAndroidApp, reschedule } from '../notifications/schedule';
 import { currentAccount, dataKey, forgetAccount, rememberAccount } from '../shared/account';
-import { ayeshaData } from '../shared/ayesha';
+import { ayeshaData, ayeshaDocuments } from '../shared/ayesha';
+import { addDocument, listDocuments } from '../shared/documents';
 import { keepFingerprint } from '../shared/fingerprint';
 import { authConfigured, supabase } from '../shared/supabase';
+
+const DEMO = '2';
+// Sign-in reports more than once; prepare each account one at a time.
+let preparing: Promise<void> = Promise.resolve();
 
 /** A first sign-in on this device starts with the demo for Ayesha, and empty for anyone else. */
 async function prepare(demo: boolean) {
   const key = dataKey();
-  if (localStorage.getItem(key) === null) localStorage.setItem(key, JSON.stringify(demo ? await ayeshaData() : emptyData()));
+  // The demo account is refreshed once whenever the made-up details change.
+  if (demo && localStorage.getItem(`${key}.demo`) !== DEMO) {
+    localStorage.setItem(key, JSON.stringify(await ayeshaData()));
+    const saved = new Set((await listDocuments()).map((d) => d.label));
+    for (const doc of await ayeshaDocuments()) if (!saved.has(doc.label)) await addDocument(doc.label, doc.image);
+    localStorage.setItem(`${key}.demo`, DEMO);
+  } else if (localStorage.getItem(key) === null) localStorage.setItem(key, JSON.stringify(emptyData()));
   if (isAndroidApp()) await reschedule(readMyData(localStorage.getItem(key)), false);
 }
 
@@ -31,7 +42,8 @@ export function AuthGate({ children }: { children: ReactNode }) {
         const demo = isDemoAccount(email, user_metadata?.full_name);
         rememberAccount(id, !demo);
         keepFingerprint(session);
-        void prepare(demo).catch(() => {}).then(() => setUser(id));
+        preparing = preparing.then(() => prepare(demo)).catch(() => {});
+        void preparing.then(() => setUser(id));
         return;
       }
       // No session while offline means it could not be refreshed: stay in as the last account.

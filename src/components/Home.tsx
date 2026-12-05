@@ -55,10 +55,13 @@ export function Home() {
   const [now, setNow] = useState<Date | null>(null);
   const [qr, setQr] = useState('');
   const [docs, setDocs] = useState<Doc[] | null>(null);
+  const [zoom, setZoom] = useState(15);
   const close = () => setOpen(null);
   const contact = data.family.find((p) => telLink(p.phone));
   const contactKey = contact ? `${contact.name}|${contact.relationship}|${contact.phone}` : '';
   const directions = directionsLink(data.home);
+  // Maps rarely know house and street numbers, so the map looks for the neighbourhood.
+  const area = data.home.replace(/^(s*(house|street)[^,]*,)+/i, '').trim() || data.home;
 
   const habits = [...data.habits].sort((a, b) => a.time.localeCompare(b.time));
   const time = now ? now.toTimeString().slice(0, 5) : '';
@@ -102,7 +105,7 @@ export function Home() {
       </header>
 
       <button type="button" className="orb" onClick={() => setOpen('family')}>
-        <img src="/media/family.svg" alt="" />
+        <img src="/media/user.svg" alt="" />
         <strong>My family</strong>
         <span>Memories and calls</span>
       </button>
@@ -168,9 +171,15 @@ export function Home() {
         <Panel title="Take me home" onClose={close}>
           {directions ? (
             <>
-              <div className="empty"><span className="chip red"><House aria-hidden="true" /></span><p><strong>{data.home}</strong></p></div>
+              <p><strong>{data.home}</strong></p>
+              {/* Needs internet. The saved address, not the phone's location, is sent to Google. */}
+              <iframe className="map" title="Map of home" loading="lazy" referrerPolicy="no-referrer" src={`https://maps.google.com/maps?q=${encodeURIComponent(area)}&z=${zoom}&output=embed`} />
+              <div className="zoom">
+                <button type="button" className="button secondary" disabled={zoom <= 11} onClick={() => setZoom(zoom - 2)}>Zoom out</button>
+                <button type="button" className="button secondary" disabled={zoom >= 19} onClick={() => setZoom(zoom + 2)}>Zoom in</button>
+              </div>
               <a className="button" href={directions} target="_blank" rel="noreferrer"><Navigation aria-hidden="true" />Show the way</a>
-              <p className="muted">Opens your map. Needs internet.</p>
+              <p className="muted">The map needs internet.</p>
             </>
           ) : <Empty art={<span className="chip red"><House aria-hidden="true" /></span>} text="No home address saved yet." />}
           {contact && <a className="button secondary" href={telLink(contact.phone)!}><Phone aria-hidden="true" />Call {contact.name}</a>}

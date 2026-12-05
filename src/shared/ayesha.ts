@@ -1,4 +1,5 @@
-// A made-up person for presentations. Every name, number and address here is invented.
+// A made-up person for presentations: an older woman with glasses, diabetes, high blood pressure
+// and early dementia. Every name, number and detail is invented; the area is a real part of Abbottabad.
 import type { MyData } from '../core/myData';
 
 const INK = '#10243e', BLUE = '#1d4f91', SOFT = '#e3eefb', ACCENT = '#c4604a', SUN = '#f2c14e';
@@ -25,7 +26,8 @@ const face = (x: number, skin: string, hair: string, shirt: string) =>
   `<path d="M${x - 30} 198q10 10 20 0M${x + 10} 198q10 10 20 0M${x - 20} 232q20 18 40 0" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`;
 
 const together = (hair: string, shirt: string) =>
-  `<rect width="640" height="400" fill="${SOFT}"/><circle cx="560" cy="70" r="38" fill="${SUN}"/>${face(210, '#e8b996', '#d8d8d2', ACCENT)}${face(430, '#c98f6b', hair, shirt)}`;
+  `<rect width="640" height="400" fill="${SOFT}"/><circle cx="560" cy="70" r="38" fill="${SUN}"/>${face(210, '#e8b996', '#d8d8d2', ACCENT)}${face(430, '#c98f6b', hair, shirt)}` +
+  `<g fill="none" stroke="${INK}" stroke-width="5"><circle cx="190" cy="200" r="19"/><circle cx="230" cy="200" r="19"/><path d="M209 197h2"/></g>`;
 
 // Each thing sits on a soft round backdrop with a shadow, so it reads as an object.
 const thing = (shape: string) => `<rect width="640" height="400" fill="${SOFT}"/><circle cx="320" cy="195" r="165" fill="#fff"/><ellipse cx="320" cy="322" rx="135" ry="14" fill="#c9d9ef"/>${shape}`;
@@ -40,36 +42,57 @@ const THINGS = {
   medicine: `<rect x="230" y="72" width="130" height="48" rx="12" fill="${INK}"/><rect x="205" y="112" width="180" height="206" rx="34" fill="${ACCENT}"/>` +
     `<rect x="205" y="165" width="180" height="100" fill="#fff"/><path d="M295 185v60M265 215h60" stroke="${ACCENT}" stroke-width="22" stroke-linecap="round"/>` +
     `<g transform="rotate(-35 430 270)"><rect x="380" y="248" width="106" height="46" rx="23" fill="${SUN}"/><path d="M433 248h30a23 23 0 010 46h-30z" fill="${BLUE}"/></g>`,
-  wallet: `<rect x="200" y="98" width="190" height="90" rx="12" fill="${SUN}" transform="rotate(-8 295 143)"/><rect x="235" y="105" width="190" height="90" rx="12" fill="#7fa3d1" transform="rotate(5 330 150)"/>` +
-    `<rect x="170" y="145" width="300" height="172" rx="30" fill="${BLUE}"/><rect x="186" y="161" width="268" height="140" rx="20" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="10 10"/>` +
-    `<rect x="372" y="196" width="112" height="72" rx="24" fill="${INK}"/><circle cx="408" cy="232" r="14" fill="${SUN}"/>`,
+  meter: `<rect x="235" y="85" width="170" height="230" rx="36" fill="${BLUE}"/><rect x="258" y="115" width="124" height="90" rx="12" fill="#fff"/>` +
+    `<path d="M320 132c-18 24-24 33-24 43a24 24 0 0048 0c0-10-6-19-24-43z" fill="${ACCENT}"/><circle cx="320" cy="260" r="24" fill="${SUN}"/>`,
 };
 
 export async function ayeshaData(): Promise<MyData> {
-  const [sara, bilal, keys, glasses, medicine, wallet] = await Promise.all([
+  const [sara, bilal, glasses, medicine, meter, keys] = await Promise.all([
     picture(together('#4a2f23', BLUE)), picture(together('#2b1b14', INK)),
-    picture(thing(THINGS.keys)), picture(thing(THINGS.glasses)), picture(thing(THINGS.medicine)), picture(thing(THINGS.wallet)),
+    picture(thing(THINGS.glasses)), picture(thing(THINGS.medicine)), picture(thing(THINGS.meter)), picture(thing(THINGS.keys)),
   ]);
   return {
     version: 1,
     name: 'Ayesha',
-    home: 'House 00, Street 0, Sample Town',
+    home: 'House 12, Street 4, Jinnahabad, Abbottabad',
     family: [
-      { name: 'Sara', relationship: 'your daughter', phone: '0300 0000000', story: 'You and Sara drank tea together by the kitchen window.', photo: sara },
-      { name: 'Bilal', relationship: 'your son', phone: '0300 0000001', story: 'Bilal took you to see the garden in spring.', photo: bilal },
+      { name: 'Sara', relationship: 'your daughter', phone: '0300 0000000', story: 'You and Sara had chai together by the kitchen window.', photo: sara },
+      { name: 'Bilal', relationship: 'your son', phone: '0300 0000001', story: 'Bilal drove you up to Shimla Hill in spring.', photo: bilal },
     ],
     places: [
-      { label: 'Keys', note: 'In the blue bowl by the front door.', photo: keys },
       { label: 'Glasses', note: 'On the table next to your bed.', photo: glasses },
-      { label: 'Medicine box', note: 'On the kitchen shelf, beside the kettle.', photo: medicine },
-      { label: 'Wallet', note: 'In the top drawer of the cupboard.', photo: wallet },
+      { label: 'Medicine box', note: 'Sugar and blood pressure medicines, on the kitchen shelf.', photo: medicine },
+      { label: 'Sugar test kit', note: 'In the top drawer beside your bed.', photo: meter },
+      { label: 'House keys', note: 'In the bowl by the front door.', photo: keys },
     ],
     habits: [
-      { title: 'Morning medicine', steps: 'Take it from the box beside the kettle, with water.', time: '09:00' },
-      { title: 'Gentle walk', steps: 'Walk for ten minutes at home or in the garden.', time: '11:30' },
-      { title: 'Lunch and water', steps: 'Eat lunch and drink a glass of water.', time: '13:30' },
-      { title: 'Feed the cat', steps: 'One scoop of food in the cat’s bowl.', time: '17:00' },
-      { title: 'Evening medicine', steps: 'Take it from the box beside the kettle, with water.', time: '20:00' },
+      { title: 'Fajr prayer', steps: 'Your prayer mat is beside the bed.', time: '06:00' },
+      { title: 'Check blood sugar', steps: 'Use the test kit before eating. Write the number in your notebook.', time: '08:00' },
+      { title: 'Breakfast and medicine', steps: 'Eat first, then take the morning sugar and blood pressure medicine.', time: '08:30' },
+      { title: 'Walk and water', steps: 'Walk gently for ten minutes, then drink a glass of water.', time: '11:00' },
+      { title: 'Lunch without sweets', steps: 'Roti, vegetables and water. No sweet drinks.', time: '13:30' },
+      { title: 'Dinner and night medicine', steps: 'Take the night medicine from the box after dinner.', time: '20:00' },
     ],
   };
+}
+
+// Practice papers for the demo. Deliberately plain, stamped as samples, with no emblem, logo or official layout.
+const PAPERS: [string, string, string[]][] = [
+  ['CNIC (sample)', 'Identity card', ['Name: Ayesha Naseem', 'Number: 00000-0000000-0', 'Born: 00-00-1952', 'Address: Jinnahabad, Abbottabad']],
+  ['Property paper (sample)', 'Property ownership', ['Owner: Ayesha Naseem', 'House 12, Street 4, Jinnahabad', 'Size: 5 marla', 'File number: SAMPLE-0001']],
+  ['Prescription (sample)', 'Doctor’s note', ['Patient: Ayesha Naseem', 'Diabetes and high blood pressure', 'Medicines: as in the medicine box', 'Next visit: ask Sara']],
+  ['Doctor receipt (sample)', 'Clinic receipt', ['Patient: Ayesha Naseem', 'Check-up fee: Rs 2,000', 'Blood sugar test: Rs 500', 'Paid in cash']],
+  ['Electricity bill (sample)', 'Electricity bill', ['Account: 0000000', 'Month: November 2026', 'Amount: Rs 6,450', 'Status: paid']],
+  ['Gas bill (sample)', 'Gas bill', ['Account: 0000000', 'Month: November 2026', 'Amount: Rs 1,870', 'Status: paid']],
+];
+
+export async function ayeshaDocuments(): Promise<{ label: string; image: string }[]> {
+  return Promise.all(PAPERS.map(async ([label, title, lines]) => ({
+    label,
+    image: await picture(
+      `<rect width="640" height="400" fill="#fff"/><rect width="640" height="80" fill="${SOFT}"/><text x="30" y="52" font-size="32" font-weight="bold" fill="${INK}">${title}</text>` +
+      lines.map((line, i) => `<text x="30" y="${135 + i * 50}" font-size="26" fill="${INK}">${line}</text>`).join('') +
+      `<text x="320" y="230" text-anchor="middle" transform="rotate(-18 320 230)" font-size="64" font-weight="bold" fill="${ACCENT}" opacity="0.28">SAMPLE, NOT REAL</text>` +
+      `<text x="30" y="375" font-size="20" fill="#4a5d78">Made up for a demonstration</text>`),
+  })));
 }

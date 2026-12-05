@@ -5,7 +5,7 @@ import { useEffect, useState, type ChangeEvent, type ReactNode } from 'react';
 import { MAX_HABITS, MAX_PEOPLE, MAX_PLACES, type MyData } from '../core/myData';
 import { isAndroidApp, reschedule } from '../notifications/schedule';
 import { addDocument, listDocuments, removeDocument, type Doc } from '../shared/documents';
-import { ayeshaData } from '../shared/ayesha';
+import { ayeshaData, ayeshaDocuments } from '../shared/ayesha';
 import { authConfigured } from '../shared/supabase';
 import { shrink } from '../shared/photo';
 import { useMyData } from '../shared/useMyData';
@@ -52,6 +52,9 @@ export function Setup() {
     setConfirmDemo(false);
     try {
       update(await ayeshaData());
+      const saved = new Set((await listDocuments()).map((d) => d.label));
+      for (const doc of await ayeshaDocuments()) if (!saved.has(doc.label)) await addDocument(doc.label, doc.image);
+      await refresh();
       setMessage('Demo for Ayesha loaded.');
     } catch { setMessage('The demo could not be loaded.'); }
   }

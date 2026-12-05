@@ -27,7 +27,7 @@ export default function PrivacyPage() {
 
       <h2>What can leave the device</h2>
       <ul>
-        <li><strong>Take me home:</strong> when you tap Show the way, the saved address is sent to Google Maps.</li>
+        <li><strong>Take me home:</strong> opening it shows a Google map, so the saved home address is sent to Google then, and again when you tap Show the way.</li>
         <li><strong>My help code:</strong> anyone who scans it sees your first name and one family contact with their number.</li>
         <li><strong>Calls:</strong> your phone places them as usual.</li>
         <li><strong>The website:</strong> it is hosted by Vercel, which keeps ordinary server logs such as IP address and time.</li>
