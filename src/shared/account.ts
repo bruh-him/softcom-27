@@ -5,14 +5,16 @@ import { authConfigured } from './supabase';
 const ACCOUNT = 'my-helper.account';
 const OWNER = 'my-helper.owner';
 
-const suffix = () => storageSuffix(localStorage.getItem(ACCOUNT), localStorage.getItem(OWNER));
+// The signed-in account ends with the tab or app; which account owns the plain names is kept.
+const suffix = () => storageSuffix(sessionStorage.getItem(ACCOUNT), localStorage.getItem(OWNER));
 export const dataKey = () => `my-helper.data${suffix()}`;
 export const documentsName = () => `my-helper${suffix()}`;
 
-export function rememberAccount(uid: string) {
-  if (!localStorage.getItem(OWNER)) localStorage.setItem(OWNER, uid);
-  localStorage.setItem(ACCOUNT, uid);
+/** claim=false keeps an account (the demo) in its own storage, away from details already on the device. */
+export function rememberAccount(uid: string, claim = true) {
+  if (claim && !localStorage.getItem(OWNER)) localStorage.setItem(OWNER, uid);
+  sessionStorage.setItem(ACCOUNT, uid);
 }
-export const currentAccount = () => localStorage.getItem(ACCOUNT);
-export const forgetAccount = () => localStorage.removeItem(ACCOUNT);
-export const signedOut = () => authConfigured && !localStorage.getItem(ACCOUNT);
+export const currentAccount = () => sessionStorage.getItem(ACCOUNT);
+export const forgetAccount = () => sessionStorage.removeItem(ACCOUNT);
+export const signedOut = () => authConfigured && !sessionStorage.getItem(ACCOUNT);

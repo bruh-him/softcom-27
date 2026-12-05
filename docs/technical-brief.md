@@ -41,7 +41,7 @@ Opening the app tops the schedule up. Tapping a notification opens the matching 
 
 **Help code.** Scanning it opens a page with a first name, "I may need help" and a button to call a family member. It appears only after a family number is saved. It never includes the home address.
 
-**Signing in.** When Supabase is configured, everything under the app needs an account: email and password, Google, or a sign-in link by email. The device stays signed in, so a family member can do this once. The Android app offers email and password only, because Google blocks its sign-in inside app web views and emailed links open in the browser. On a laptop the site uses the full width; on a phone it is a single column.
+**Signing in.** When Supabase is configured, everything under the app needs an account: email and password, Google, or a sign-in link by email. Closing the app or the website signs out. Signed-out visitors see only the Get started page, the sign-in page and the privacy policy (and the help code page). An account named Ayesha opens with made-up demo details in its own storage; other new accounts start empty. The Android app offers email and password only, because Google blocks its sign-in inside app web views and emailed links open in the browser. On a laptop the site uses the full width; on a phone it is a single column.
 
 ## 3. Design decisions
 
@@ -101,7 +101,8 @@ The current test APK loads the live site inside the app, so web changes arrive w
 
 ## 7. Limitations and next steps
 
-- A person with dementia may not manage signing in again; a family member needs to help.
+- Signing out on every close means signing in on every open. A person with dementia may not manage this without a family member.
+- With sign-in on, the app cannot be opened without internet, and a tapped reminder leads to the sign-in page.
 - Sign-in has not yet been tested against the live Supabase project or on a phone.
 
 - No testing with people who have dementia, or with caregivers or clinicians.

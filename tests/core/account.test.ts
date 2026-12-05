@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { authMessage, storageSuffix } from '../../src/core/account.ts';
+import { authMessage, isDemoAccount, storageSuffix } from '../../src/core/account.ts';
 
 test('a second account on a device cannot read the first one\'s storage', () => {
   assert.equal(storageSuffix(null, null), '');
@@ -11,4 +11,11 @@ test('a second account on a device cannot read the first one\'s storage', () => 
 test('sign-in errors become plain sentences', () => {
   assert.equal(authMessage('invalid_credentials'), 'That email and password do not match.');
   assert.equal(authMessage(undefined), 'Something went wrong. Try again.');
+});
+
+test('only an Ayesha account opens with the demo', () => {
+  assert.ok(isDemoAccount('ayesha.demo@example.com'));
+  assert.ok(isDemoAccount('someone@example.com', 'Ayesha Sample'));
+  assert.ok(!isDemoAccount('someone@example.com', 'Sam'));
+  assert.ok(!isDemoAccount(undefined, undefined));
 });

@@ -6,6 +6,7 @@ import { MAX_HABITS, MAX_PEOPLE, MAX_PLACES, type MyData } from '../core/myData'
 import { isAndroidApp, reschedule } from '../notifications/schedule';
 import { addDocument, listDocuments, removeDocument, type Doc } from '../shared/documents';
 import { ayeshaData } from '../shared/ayesha';
+import { authConfigured } from '../shared/supabase';
 import { shrink } from '../shared/photo';
 import { useMyData } from '../shared/useMyData';
 import { Account } from './Account';
@@ -140,9 +141,12 @@ export function Setup() {
       </label>
       </Section>
 
-      <button type="button" className="button secondary" onClick={loadDemo}>
-        {confirmDemo ? 'Tap again to replace these details' : 'Load demo: Ayesha'}
-      </button>
+      {/* With sign-in on, the demo opens by itself for the Ayesha account only. */}
+      {!authConfigured && (
+        <button type="button" className="button secondary" onClick={loadDemo}>
+          {confirmDemo ? 'Tap again to replace these details' : 'Load demo: Ayesha'}
+        </button>
+      )}
 
       <div className="status" aria-live="polite">{message}</div>
       {native

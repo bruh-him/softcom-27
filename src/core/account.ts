@@ -4,6 +4,10 @@
 export const storageSuffix = (account: string | null, owner: string | null) =>
   account && account !== owner ? `.${account}` : '';
 
+/** The made-up demo person, Ayesha: their account opens with the demo details. */
+export const isDemoAccount = (email?: string, fullName?: unknown) =>
+  [email, fullName].some((v) => typeof v === 'string' && /^ayesha/i.test(v.trim()));
+
 const MESSAGES: Record<string, string> = {
   invalid_credentials: 'That email and password do not match.',
   user_already_exists: 'That email already has an account. Sign in instead.',

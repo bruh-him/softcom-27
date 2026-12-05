@@ -5,7 +5,7 @@ import { readMyData } from '../core/myData';
 import { isAndroidApp, onReminderTap, reschedule } from '../notifications/schedule';
 import { dataKey, signedOut } from '../shared/account';
 
-/** Inside the Android app: skip the download page, keep reminders topped up and handle taps. */
+/** Inside the Android app: hide the download box, keep reminders topped up and handle taps. */
 export function NativeBridge() {
   const router = useRouter();
   const path = usePathname();
@@ -18,7 +18,10 @@ export function NativeBridge() {
   }, [router]);
 
   useEffect(() => {
-    if (isAndroidApp() && path === '/') router.replace('/app/');
+    if (!isAndroidApp()) return;
+    document.documentElement.classList.add('native');
+    // Signed-out people stay on the Get started page.
+    if (path === '/' && !signedOut()) router.replace('/app/');
   }, [path, router]);
 
   return null;

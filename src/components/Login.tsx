@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useState, type FormEvent } from 'react';
 import { authMessage } from '../core/account';
 import { isAndroidApp } from '../notifications/schedule';
-import { rememberAccount } from '../shared/account';
 import { authConfigured, supabase } from '../shared/supabase';
 
 type Mode = 'in' | 'new' | 'reset';
@@ -47,15 +46,9 @@ export function Login() {
     // A used or expired link, or a cancelled Google window, comes back with an error in the address.
     if (query.get('error')) setMessage(authMessage(query.get('error_code')));
     if (!authConfigured) return;
-    const resetting = query.has('reset');
-    if (resetting) setMode('reset');
-    const { data } = supabase().auth.onAuthStateChange((_event, session) => {
-      if (!session || resetting) return;
-      rememberAccount(session.user.id);
-      router.replace('/app/');
-    });
-    return () => data.subscription.unsubscribe();
-  }, [router]);
+    // AuthGate opens the app once the sign-in is ready.
+    if (query.has('reset')) setMode('reset');
+  }, []);
 
   function submit(event: FormEvent) {
     event.preventDefault();
@@ -100,7 +93,7 @@ export function Login() {
     <div className="login">
       <HeartHandshake className="login-mark" aria-hidden="true" />
       <h1>{title}</h1>
-      <p className="muted">For you and your family. This device stays signed in.</p>
+      <p className="muted">For you and your family. Closing the app signs you out.</p>
 
       <form onSubmit={submit}>
         {mode !== 'reset' && (

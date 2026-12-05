@@ -18,7 +18,8 @@ export default function PrivacyPage() {
         <li>Daily tasks, your things and where they are kept, and the home address.</li>
         <li>Document pictures, which are encrypted on the device.</li>
       </ul>
-      <p>These are not uploaded to us or to Supabase, and they do not move to another device when you sign in there. Apart from the document pictures, they are not encrypted. Anyone who can use your unlocked, signed-in device can see them.</p>
+      <p>Closing the app or the website signs you out. The details below stay on the device until you remove them.</p>
+      <p>These are not uploaded to us or to Supabase, and they do not move to another device when you sign in there. Apart from the document pictures, they are not encrypted. Anyone who can use your unlocked, signed-in app can see them.</p>
 
       <h2>What can leave the device</h2>
       <ul>

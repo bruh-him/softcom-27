@@ -92,3 +92,6 @@ h1.wordmark { font-size: clamp(2.5rem, 12vw, 6rem); }
   .split-brand .wordmark { font-size: clamp(3rem, 6vw, 6rem); }
   main.wide:has(.split) { display: flex; flex-direction: column; }
 }
+
+/* Inside the Android app there is nothing to download. */
+.native .get-app { display: none; }

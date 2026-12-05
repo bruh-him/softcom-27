@@ -2,6 +2,7 @@ import { Check, Download } from 'lucide-react';
 import Link from 'next/link';
 import { TAGLINE, Wordmark } from '../components/Wordmark';
 import { apk } from '../shared/release';
+import { authConfigured } from '../shared/supabase';
 
 // A drawing of the daily tasks screen, with made-up tasks.
 const DAY = [
@@ -17,7 +18,7 @@ export default function FrontPage() {
       <div className="front-intro">
         <Wordmark as="h1" />
         <p className="front-tagline">{TAGLINE}</p>
-        <Link className="button" href="/app/">Get started</Link>
+        <Link className="button" href={authConfigured ? '/login/' : '/app/'}>Get started</Link>
 
         <section className="get-app" aria-labelledby="get-app">
           <h2 id="get-app">Get the My Helper app</h2>
