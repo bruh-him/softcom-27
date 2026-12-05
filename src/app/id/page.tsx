@@ -26,7 +26,6 @@ export default function IdPage() {
       <h1>Hello, my name is {details.name}.</h1>
       <p>I may need help. Please contact {details.contact || 'my family'}.</p>
       <a className="button" href={`tel:${details.phone.replace(/ /g, '')}`}>Call {details.phone}</a>
-      <p className="muted">Demo with a made-up person and number.</p>
     </>
   );
 }

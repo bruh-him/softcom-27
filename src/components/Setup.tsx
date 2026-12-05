@@ -50,7 +50,7 @@ export function Setup() {
     setConfirmDemo(false);
     try {
       update(await ayeshaData());
-      setMessage('Demo for Ayesha loaded.');
+      setMessage('Sample data loaded.');
     } catch { setMessage('The demo could not be loaded.'); }
   }
 
@@ -140,7 +140,7 @@ export function Setup() {
       </Section>
 
       <button type="button" className="button secondary" onClick={loadDemo}>
-        {confirmDemo ? 'Tap again to replace these details' : 'Load demo: Ayesha'}
+        {confirmDemo ? 'Tap again to replace these details' : 'Load sample data'}
       </button>
 
       <div className="status" aria-live="polite">{message}</div>

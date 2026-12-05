@@ -8,7 +8,7 @@ Softcom '27 Hackathon, Inclusion and Accessibility track, ACM GIKI. 5 December 2
 
 ## 1. User, barrier, solution, outcome
 
-**User.** An adult living with early-stage dementia who already uses an Android phone. The demo uses a fictional person, "Ayesha".
+**User.** An adult living with early-stage dementia who already uses an Android phone. A new phone starts empty; Setup can load sample data for a fictional person, "Ayesha".
 
 **Barrier.** Remembering who family members are, what to do during the day, where things and documents are kept, and the way home.
 

@@ -1,10 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { demoData } from '../../src/core/myData.ts';
+import { emptyData } from '../../src/core/myData.ts';
 import { DAYS, planReminders } from '../../src/core/reminders.ts';
 
 const now = new Date(2026, 11, 5, 12, 0);
-const data = { ...demoData(), habits: [{ title: 'Feed the cat', steps: '', time: '08:00' }, { title: 'Stretch', steps: '', time: '18:30' }] };
+const data = { ...emptyData(), family: ['Sara', 'Bilal'].map((name) => ({ name, relationship: 'family', phone: '', story: '', photo: '' })), habits: [{ title: 'Feed the cat', steps: '', time: '08:00' }, { title: 'Stretch', steps: '', time: '18:30' }] };
 
 test('past times are skipped and IDs are unique', () => {
   const plan = planReminders(data, now);

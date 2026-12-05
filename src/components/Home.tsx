@@ -1,12 +1,11 @@
 'use client';
-import { ChevronRight, File, House, Check, Navigation, Phone, QrCode, Search, Settings, Users } from 'lucide-react';
+import { ChevronRight, File, House, Check, Navigation, Phone, QrCode, Settings, Users } from 'lucide-react';
 import Link from 'next/link';
 import QRCode from 'qrcode';
 import { useEffect, useState, type ReactNode } from 'react';
 import { directionsLink, telLink } from '../core/myData';
 import { OPEN_EVENT, takeRequestedScreen } from '../notifications/schedule';
 import { listDocuments, type Doc } from '../shared/documents';
-import { memory } from '../shared/fixtures';
 import { useMyData } from '../shared/useMyData';
 import { Panel } from './Panel';
 
@@ -24,6 +23,18 @@ function Tile({ art, title, detail, onClick }: { art: ReactNode; title: string; 
       <strong>{title}</strong>
       <span>{detail}</span>
     </button>
+  );
+}
+
+// My things: a key with its tag, in the same line style as the other icons.
+function ThingsIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="8" cy="8" r="5.5" />
+      <circle cx="7" cy="7" r="1" fill="currentColor" />
+      <path d="M12 12l8.5 8.5M17 17l2.5-2.5M14.5 14.5l2-2" />
+      <path d="M5 13l-2 4.5a1.5 1.5 0 00.8 2l2 .9a1.5 1.5 0 002-.8l1.8-4" />
+    </svg>
   );
 }
 
@@ -89,6 +100,10 @@ export function Home() {
         <Link className="icon-button" href="/app/setup/" aria-label="Setup"><Settings aria-hidden="true" /></Link>
       </header>
 
+      {loaded && !data.name && data.family.length === 0 && (
+        <Link className="button" href="/app/setup/">Set up this phone</Link>
+      )}
+
       <button type="button" className="orb" onClick={() => setOpen('family')}>
         <img src="/media/family.svg" alt="" />
         <strong>My family</strong>
@@ -97,7 +112,7 @@ export function Home() {
 
       <div className="tiles">
         <Tile art={<span className="chip blue"><Check aria-hidden="true" /></span>} title="Daily tasks" detail={next ? `Next ${next.time}, ${next.title}` : habits.length ? 'No more today' : 'None yet'} onClick={() => setOpen('habits')} />
-        <Tile art={<span className="chip teal"><Search aria-hidden="true" /></span>} title="My things" detail={data.places.length ? `${count(data.places.length, 'thing')} saved` : 'Find where it is'} onClick={() => setOpen('places')} />
+        <Tile art={<span className="chip teal"><ThingsIcon /></span>} title="My things" detail={data.places.length ? `${count(data.places.length, 'thing')} saved` : 'Find where it is'} onClick={() => setOpen('places')} />
         <Tile art={<span className="chip red"><House aria-hidden="true" /></span>} title="Take me home" detail="Directions" onClick={() => setOpen('home')} />
         <Tile art={<span className="chip violet"><File aria-hidden="true" /></span>} title="Documents" detail="Your vault" onClick={() => setOpen('documents')} />
       </div>
@@ -113,7 +128,7 @@ export function Home() {
           {data.family.length === 0 && <Empty art={<span className="chip blue"><Users aria-hidden="true" /></span>} text="No family added yet." />}
           {data.family.map((p, i) => {
             const link = telLink(p.phone);
-            const picture = p.photo || (p.name === memory.person ? memory.photoSrc : '');
+            const picture = p.photo;
             return (
               <article className="item" key={i}>
                 {picture && <img src={picture} alt={`A picture with ${p.name}`} />}
@@ -142,7 +157,7 @@ export function Home() {
       )}
       {open === 'places' && (
         <Panel title="My things" onClose={close}>
-          {data.places.length === 0 && <Empty art={<span className="chip teal"><Search aria-hidden="true" /></span>} text="No things saved yet." />}
+          {data.places.length === 0 && <Empty art={<span className="chip teal"><ThingsIcon /></span>} text="No things saved yet." />}
           {data.places.map((p, i) => (
             <article className="item" key={i}>
               {p.photo && <img src={p.photo} alt={p.label} />}
