@@ -43,6 +43,8 @@ Opening the app tops the schedule up. Tapping a notification opens the matching 
 
 **Signing in.** When Supabase is configured, everything under the app needs an account: email and password, Google, or a sign-in link by email. Closing the app or the website signs out. Signed-out visitors see only the Get started page, the sign-in page and the privacy policy (and the help code page). An account named Ayesha opens with made-up demo details in its own storage; other new accounts start empty. The Android app offers email and password only, because Google blocks its sign-in inside app web views and emailed links open in the browser. On a laptop the site uses the full width; on a phone it is a single column.
 
+**Fingerprint.** After one sign-in, fingerprint sign-in can be added in Setup, so a person need not remember a password. The website uses passkeys (WebAuthn, a Supabase beta feature). The Android app (1.3) keeps the sign-in token, not the password, encrypted on the phone and releases it only after the Android fingerprint prompt. The fingerprint itself never reaches the app.
+
 ## 3. Design decisions
 
 - One home screen: a central "My family" circle, four icon tiles and the help code. No hidden gestures or moving text.
@@ -83,6 +85,7 @@ The current test APK loads the live site inside the app, so web changes arrive w
 - Document pictures are encrypted with a key that cannot be exported. This protects the stored files, not the screen: **anyone who can open the app can view them.**
 - Names, phone numbers, the home address, tasks and other photos are **not encrypted**.
 - Setup and the vault have no separate password beyond signing in.
+- Fingerprint sign-in is not yet tested on a real device. In the app, the fingerprint check is made by the app before it reads the token; the token is not itself locked to the fingerprint.
 - Notification text (names, task and item names) can be visible on a locked phone.
 - No location tracking. We chose not to follow the person's movements; "Take me home" opens the map only when tapped, sending the saved address to Google Maps.
 - **The help code is readable by anyone who scans it.** Its details travel after "#" in the link, which browsers do not send to the server. A real deployment would need consent.

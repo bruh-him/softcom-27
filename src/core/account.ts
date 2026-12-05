@@ -21,8 +21,22 @@ const MESSAGES: Record<string, string> = {
   over_request_rate_limit: 'Too many tries. Wait a few minutes.',
   signup_disabled: 'New accounts are switched off.',
   otp_expired: 'That link has expired or was already used.',
+  passkey_disabled: 'Fingerprint sign-in is not switched on yet.',
+  webauthn_credential_not_found: 'No fingerprint is saved for this account. Use your password.',
+  webauthn_credential_exists: 'This device is already set up.',
+  ERROR_AUTHENTICATOR_PREVIOUSLY_REGISTERED: 'This device is already set up.',
+  webauthn_challenge_expired: 'That took too long. Try again.',
+  ERROR_CEREMONY_ABORTED: 'Fingerprint was cancelled.',
+  ERROR_PASSTHROUGH_SEE_CAUSE_PROPERTY: 'Fingerprint was cancelled.',
+  refresh_token_not_found: 'Sign in with your password, then turn fingerprint on again.',
+  refresh_token_already_used: 'Sign in with your password, then turn fingerprint on again.',
+  session_not_found: 'Sign in with your password, then turn fingerprint on again.',
   same_password: 'Choose a password you have not used before.',
 };
 
+// The Android fingerprint check reports numbers.
+const NATIVE = 'Fingerprint did not work. Try again or use your password.';
+
 /** A sentence for a Supabase sign-in error code. */
-export const authMessage = (code: unknown) => MESSAGES[String(code)] ?? 'Something went wrong. Try again.';
+export const authMessage = (code: unknown) =>
+  /^\d+$/.test(String(code)) ? NATIVE : MESSAGES[String(code)] ?? 'Something went wrong. Try again.';

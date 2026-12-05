@@ -17,4 +17,4 @@ const storage = {
 };
 
 let client: SupabaseClient | null = null;
-export const supabase = () => (client ??= createClient(url!, key!, { auth: { flowType: 'pkce', storage } }));
+export const supabase = () => (client ??= createClient(url!, key!, { auth: { flowType: 'pkce', storage, experimental: { passkey: true } } }));

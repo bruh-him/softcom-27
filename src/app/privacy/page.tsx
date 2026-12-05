@@ -12,6 +12,10 @@ export default function PrivacyPage() {
       <h2>What we collect when you sign in</h2>
       <p>Sign-in is handled by Supabase, on servers in Singapore. It stores your email address, a user ID, how and when you signed in and, if you use Google, your name and profile picture link. Passwords are stored by Supabase only in scrambled (hashed) form; My Helper never keeps them. Supabase may record technical details such as your IP address to protect accounts.</p>
 
+      <h2>Fingerprint sign-in</h2>
+      <p>It is optional. Your phone or computer checks the fingerprint itself; My Helper and Supabase never receive it. On the website, Supabase stores a public key for your device (a passkey). In the Android app, a sign-in token, not your password, is kept on the phone, encrypted by the phone. Turn it off in Setup in the app, or ask us to delete a website passkey.</p>
+      <p>Anyone whose fingerprint, face or screen lock opens the phone or computer may be able to use it.</p>
+
       <h2>What stays on your device</h2>
       <ul>
         <li>Names, relationships, phone numbers, memories and pictures of family.</li>

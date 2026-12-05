@@ -6,6 +6,7 @@ import { readMyData, type MyData } from '../core/myData';
 import { isAndroidApp, reschedule } from '../notifications/schedule';
 import { currentAccount, dataKey, forgetAccount, rememberAccount } from '../shared/account';
 import { ayeshaData } from '../shared/ayesha';
+import { keepFingerprint } from '../shared/fingerprint';
 import { authConfigured, supabase } from '../shared/supabase';
 
 const EMPTY: MyData = { version: 1, name: '', home: '', family: [], places: [], habits: [] };
@@ -31,6 +32,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
         const { id, email, user_metadata } = session.user;
         const demo = isDemoAccount(email, user_metadata?.full_name);
         rememberAccount(id, !demo);
+        keepFingerprint(session);
         void prepare(demo).catch(() => {}).then(() => setUser(id));
         return;
       }

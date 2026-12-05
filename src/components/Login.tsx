@@ -1,10 +1,11 @@
 'use client';
-import { HeartHandshake } from 'lucide-react';
+import { Fingerprint, HeartHandshake } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState, type FormEvent } from 'react';
 import { authMessage } from '../core/account';
 import { isAndroidApp } from '../notifications/schedule';
+import { fingerprintReady, savedFingerprint, signInWithAppFingerprint } from '../shared/fingerprint';
 import { authConfigured, supabase } from '../shared/supabase';
 
 type Mode = 'in' | 'new' | 'reset';
@@ -26,6 +27,7 @@ export function Login() {
   const [native, setNative] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
+  const [touch, setTouch] = useState(false);
   const home = () => `${window.location.origin}/login/`;
 
   async function run(action: () => Promise<string | void>) {
@@ -42,6 +44,8 @@ export function Login() {
 
   useEffect(() => {
     setNative(isAndroidApp());
+    // In the app the button appears once fingerprint sign-in was turned on in Setup.
+    void fingerprintReady().then((ready) => setTouch(ready && (!isAndroidApp() || Boolean(savedFingerprint()))));
     const query = new URLSearchParams(window.location.search);
     // A used or expired link, or a cancelled Google window, comes back with an error in the address.
     if (query.get('error')) setMessage(authMessage(query.get('error_code')));
@@ -87,6 +91,11 @@ export function Login() {
     check(await supabase().auth.signInWithOAuth({ provider: 'google', options: { redirectTo: home() } }));
   });
 
+  const fingerprint = () => run(async () => {
+    if (native) await signInWithAppFingerprint();
+    else check(await supabase().auth.signInWithPasskey());
+  });
+
   const [title, action] = TITLES[mode];
 
   return (
@@ -109,6 +118,10 @@ export function Login() {
         </div>
         <button type="submit" className="button" disabled={busy}>{action}</button>
       </form>
+
+      {touch && mode === 'in' && (
+        <button type="button" className="button outline" disabled={busy} onClick={fingerprint}><Fingerprint aria-hidden="true" />Sign in with fingerprint</button>
+      )}
 
       <p className="login-status" role="status">{message}</p>
 
