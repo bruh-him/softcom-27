@@ -10,7 +10,7 @@ import { authConfigured, supabase } from '../shared/supabase';
 
 type Mode = 'in' | 'new' | 'reset';
 const TITLES: Record<Mode, [string, string]> = {
-  in: ['Sign in to My Helper', 'Sign in'],
+  in: ['Sign in', 'Sign in'],
   new: ['Create your account', 'Create account'],
   reset: ['Choose a new password', 'Save new password'],
 };
@@ -102,7 +102,7 @@ export function Login() {
     <div className="login">
       <HeartHandshake className="login-mark" aria-hidden="true" />
       <h1>{title}</h1>
-      <p className="muted">For you and your family. Closing the app signs you out.</p>
+      <p className="muted">Closing the app signs you out.</p>
 
       <form onSubmit={submit}>
         {mode !== 'reset' && (
@@ -130,15 +130,23 @@ export function Login() {
         <>
           <p className="or"><span>or</span></p>
           <button type="button" className="button google" disabled={busy} onClick={google}>Continue with Google</button>
-          <button type="button" className="button outline" disabled={busy} onClick={sendLink}>Get a sign-in link by email instead</button>
         </>
       )}
 
-      {mode !== 'reset' && (
+      {mode === 'new' && (
         <p className="login-more">
-          <button type="button" onClick={() => { setMode(mode === 'in' ? 'new' : 'in'); setMessage(''); }}>{mode === 'new' ? 'I already have an account' : 'Create an account'}</button>
-          {mode === 'in' && <button type="button" onClick={forgot}>Forgot password?</button>}
+          <button type="button" onClick={() => { setMode('in'); setMessage(''); }}>I already have an account</button>
         </p>
+      )}
+      {mode === 'in' && (
+        <details className="login-options">
+          <summary>More options</summary>
+          <p className="login-more">
+            <button type="button" onClick={() => { setMode('new'); setMessage(''); }}>Create an account</button>
+            <button type="button" disabled={busy} onClick={forgot}>Forgot password?</button>
+            {!native && <button type="button" disabled={busy} onClick={sendLink}>Email me a sign-in link</button>}
+          </p>
+        </details>
       )}
 
       {!authConfigured && <p className="muted">Sign-in is not set up yet. <Link href="/app/">Open My Helper</Link></p>}

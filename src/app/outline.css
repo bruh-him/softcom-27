@@ -62,16 +62,15 @@ h1.wordmark { font-size: clamp(2.5rem, 12vw, 6rem); }
 .day em { font-size: 0.85rem; font-style: normal; color: var(--accent); }
 
 /* Sign in: the brand beside a card on laptops, the card alone on phones. */
-.split { padding: 1.25rem 0.25rem 2rem; }
+.split { padding: 1rem 0.75rem; }
 .split-brand { display: none; }
-.split-card { width: min(100%, 29rem); margin: 0 auto; padding: 1rem 1.25rem 0.75rem; border: 2px solid var(--ink); border-radius: 1rem; background: var(--card); box-shadow: var(--lift); }
+.split-card { width: min(100%, 22rem); margin: 0 auto; padding: 0.5rem 1.1rem 0.5rem; border: 2px solid var(--ink); border-radius: 1rem; background: var(--card); box-shadow: var(--lift); }
 .split-card .back { color: var(--primary); text-decoration: underline; }
 .split-card .login { padding: 0; text-align: left; }
 .split-card .login-mark { display: none; }
-.split-card .login h1 { font-size: 2rem; }
-.split-card .login form { margin-top: 1.25rem; }
-.split-card .login input, .split-card .login .button { min-height: 3.25rem; }
-.split-card .login-more { justify-content: flex-start; }
+.split-card .login h1 { margin-bottom: 0.15rem; font-size: 1.5rem; }
+.split-card .login form { margin-top: 0.8rem; }
+.split-card .login input, .split-card .login .button { min-height: 3rem; }
 
 @media (min-width: 56rem) {
   /* App pages keep the strip with links. */
