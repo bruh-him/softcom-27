@@ -10,7 +10,7 @@ import { addDocument, listDocuments } from '../shared/documents';
 import { keepFingerprint } from '../shared/fingerprint';
 import { authConfigured, supabase } from '../shared/supabase';
 
-const DEMO = '2';
+const DEMO = '3';
 // Sign-in reports more than once; prepare each account one at a time.
 let preparing: Promise<void> = Promise.resolve();
 

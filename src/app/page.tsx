@@ -6,10 +6,10 @@ import { authConfigured } from '../shared/supabase';
 
 // A drawing of the daily tasks screen, with made-up tasks.
 const DAY = [
-  ['09:00', 'Morning medicine', 'done'],
-  ['11:30', 'Gentle walk', 'done'],
-  ['13:30', 'Lunch and water', 'next'],
-  ['17:00', 'Feed the cat', ''],
+  ['06:00', 'Fajr prayer and Quran', 'done'],
+  ['08:30', 'Nashta and medicine', 'done'],
+  ['13:30', 'Zuhr prayer and lunch', 'next'],
+  ['17:00', 'Evening walk and chai', ''],
 ] as const;
 
 export default function FrontPage() {

@@ -66,12 +66,12 @@ export async function ayeshaData(): Promise<MyData> {
       { label: 'House keys', note: 'In the bowl by the front door.', photo: keys },
     ],
     habits: [
-      { title: 'Fajr prayer', steps: 'Your prayer mat is beside the bed.', time: '06:00' },
+      { title: 'Fajr prayer and Quran', steps: 'Your prayer mat, tasbeeh and Quran are beside the bed.', time: '06:00' },
       { title: 'Check blood sugar', steps: 'Use the test kit before eating. Write the number in your notebook.', time: '08:00' },
-      { title: 'Breakfast and medicine', steps: 'Eat first, then take the morning sugar and blood pressure medicine.', time: '08:30' },
-      { title: 'Walk and water', steps: 'Walk gently for ten minutes, then drink a glass of water.', time: '11:00' },
-      { title: 'Lunch without sweets', steps: 'Roti, vegetables and water. No sweet drinks.', time: '13:30' },
-      { title: 'Dinner and night medicine', steps: 'Take the night medicine from the box after dinner.', time: '20:00' },
+      { title: 'Nashta and medicine', steps: 'Roti, egg and chai without sugar. Then take the sugar and blood pressure medicine.', time: '08:30' },
+      { title: 'Zuhr prayer and lunch', steps: 'Pray, then eat roti with vegetables or daal. Drink water, no sweet drinks.', time: '13:30' },
+      { title: 'Evening walk and chai', steps: 'Walk gently in the courtyard for ten minutes. Chai without sugar.', time: '17:00' },
+      { title: 'Dinner, medicine and Isha', steps: 'Eat dinner, take the night medicine from the box, then pray Isha.', time: '20:00' },
     ],
   };
 }
