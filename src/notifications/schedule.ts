@@ -10,14 +10,18 @@ export const OPEN_EVENT = 'my-helper-open';
 
 export const isAndroidApp = () => Capacitor.isNativePlatform();
 
+export async function cancelReminders(): Promise<void> {
+  const pending = (await LocalNotifications.getPending()).notifications;
+  if (pending.length) await LocalNotifications.cancel({ notifications: pending.map(({ id }) => ({ id })) });
+}
+
 /** Replaces everything scheduled with the plan for this data. ask=true may show Android permission screens. */
 export async function reschedule(data: MyData, ask: boolean): Promise<'set' | 'denied'> {
   let { display } = await LocalNotifications.checkPermissions();
   if (display !== 'granted' && ask) ({ display } = await LocalNotifications.requestPermissions());
   if (display !== 'granted') return 'denied';
 
-  const pending = (await LocalNotifications.getPending()).notifications;
-  if (pending.length) await LocalNotifications.cancel({ notifications: pending.map(({ id }) => ({ id })) });
+  await cancelReminders();
   await LocalNotifications.createChannel({ id: CHANNEL, name: 'My Helper reminders', importance: 5, vibration: true });
   const exact = ask || (await LocalNotifications.checkExactNotificationSetting()).exact_alarm === 'granted';
   const notifications = planReminders(data, new Date()).map((r) => ({

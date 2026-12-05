@@ -41,6 +41,8 @@ Opening the app tops the schedule up. Tapping a notification opens the matching 
 
 **Help code.** Scanning it opens a page with a first name, "I may need help" and a button to call a family member. It appears only after a family number is saved. It never includes the home address.
 
+**Signing in.** When Supabase is configured, everything under the app needs an account: email and password, Google, or a sign-in link by email. The device stays signed in, so a family member can do this once. The Android app offers email and password only, because Google blocks its sign-in inside app web views and emailed links open in the browser. On a laptop the site uses the full width; on a phone it is a single column.
+
 ## 3. Design decisions
 
 - One home screen: a central "My family" circle, four icon tiles and the help code. No hidden gestures or moving text.
@@ -61,7 +63,7 @@ We follow general good-practice interface patterns so the screens are familiar t
 | Web app | Next.js 16 static export, React 19, TypeScript |
 | Offline | Service worker generated at build time that caches the exported files; installable as a PWA |
 | Android | Capacitor 9 wrapper with local notifications, Android 8 or newer |
-| Storage | Browser storage on the device; documents in IndexedDB, encrypted with AES-GCM (Web Crypto). No backend or account |
+| Storage | Browser storage on the device; documents in IndexedDB, encrypted with AES-GCM (Web Crypto). Supabase Auth for sign-in; no other backend |
 | Calls and directions | Standard `tel:` link and a map link; the app itself reads no location |
 | Hosting | Vercel, static files |
 | Build | GitHub Actions runs the type check and tests, then builds the APK |
@@ -72,11 +74,15 @@ The current test APK loads the live site inside the app, so web changes arrive w
 
 ## 5. Privacy and safety
 
+- Sign-in uses Supabase Auth, which holds the email address and sign-in details. A privacy policy page describes this.
+- Each account on a device has its own stored data. This separates accounts in the app; it is not encryption.
+- Accounts are deleted on request by the project operator; there is no in-app delete button yet.
+
 - The repository and demo contain only fictional people and pictures, with no real numbers or addresses.
 - Everything entered stays on that phone until it is removed or app data is cleared. Nothing is uploaded.
 - Document pictures are encrypted with a key that cannot be exported. This protects the stored files, not the screen: **anyone who can open the app can view them.**
 - Names, phone numbers, the home address, tasks and other photos are **not encrypted**.
-- Setup and the vault have no password.
+- Setup and the vault have no separate password beyond signing in.
 - Notification text (names, task and item names) can be visible on a locked phone.
 - No location tracking. We chose not to follow the person's movements; "Take me home" opens the map only when tapped, sending the saved address to Google Maps.
 - **The help code is readable by anyone who scans it.** Its details travel after "#" in the link, which browsers do not send to the server. A real deployment would need consent.
@@ -94,6 +100,9 @@ The current test APK loads the live site inside the app, so web changes arrive w
 | Reminders, calls, directions, photo and document upload and QR scan on a phone | **Not yet verified** for this version |
 
 ## 7. Limitations and next steps
+
+- A person with dementia may not manage signing in again; a family member needs to help.
+- Sign-in has not yet been tested against the live Supabase project or on a phone.
 
 - No testing with people who have dementia, or with caregivers or clinicians.
 - Reminders need the Android app; battery settings can delay them. They stop after 14 days if the app is never opened.

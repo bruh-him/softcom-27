@@ -1,0 +1,94 @@
+/* Outline style: serif headings, ink borders and flat fills, in the Ocean Calm colours.
+   Loaded last. Removing this file and its import in layout.tsx brings back the soft-shadow look. */
+:root { --rule: #d3deeb; --lift: 5px 6px 0 var(--ink); }
+h1, h2, h3, .brand, .wordmark, .orb strong, .feature strong { font-family: var(--font-display), Georgia, serif; letter-spacing: -0.01em; }
+
+/* Buttons and cards */
+.button, .login .button { border: 2px solid var(--ink); border-radius: 0.625rem; }
+.button.secondary { background: var(--card); color: var(--ink); }
+.login .button.google, .login .button.outline { border-color: var(--ink); background: var(--card); box-shadow: none; }
+.tile, .row, .section, .item, .account, .feature { border: 2px solid var(--ink); border-radius: 0.875rem; box-shadow: none; }
+.task.next { border: 3px solid var(--accent); }
+.sheet { border: 2px solid var(--ink); }
+.icon-button { border: 2px solid var(--ink); border-radius: 0.625rem; background: var(--card); }
+.field input, .login input { border: 1.5px solid var(--line); border-radius: 0.625rem; }
+.orb img { border: 2px solid var(--ink); box-shadow: none; }
+
+/* Top strip */
+.site-head.front { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem; padding: calc(0.75rem + env(safe-area-inset-top)) 1.25rem 0.75rem; border-bottom: 1px solid var(--rule); color: var(--muted); font-size: 0.9rem; }
+.site-head.front .brand { color: var(--muted); font-size: 1rem; text-decoration: none; }
+.site-head.front .brand svg { display: none; }
+.site-for { text-align: center; }
+main.wide { width: 100%; max-width: 76rem; padding: 0 0.75rem; }
+
+/* Wordmark */
+.wordmark { display: flex; align-items: center; justify-content: center; gap: 0.875rem; margin: 0; color: var(--ink); font-size: clamp(2.5rem, 12vw, 6rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
+h1.wordmark { font-size: clamp(2.5rem, 12vw, 6rem); }
+.wordmark-mark { display: grid; place-items: center; width: 1em; height: 1em; flex: none; border: 2px solid var(--ink); border-radius: 0.24em; background: var(--soft); color: var(--primary); }
+.wordmark-mark svg { width: 66%; height: 66%; }
+.front-tagline { max-width: 28rem; margin: 1.25rem auto 0; font-size: 1.15rem; line-height: 1.55; }
+
+/* Front page */
+.front-page { text-align: center; }
+.front-intro { display: flex; flex-direction: column; align-items: center; padding: 2rem 0.25rem 0; }
+.front-intro > .button { max-width: 20rem; margin-top: 1.5rem; min-height: 3.25rem; font-size: 1.1rem; }
+.get-app { width: 100%; max-width: 20rem; margin-top: 2rem; padding: 1.1rem; border: 2px solid var(--ink); border-radius: 0.75rem; background: var(--card); text-align: left; }
+.get-app h2 { margin: 0; font-family: inherit; font-size: 1.05rem; letter-spacing: 0; }
+.get-app .button { margin-top: 0.75rem; }
+.get-app ol { margin: 0.9rem 0; padding-left: 1.25rem; color: var(--muted); font-size: 0.95rem; }
+.get-app li { margin-bottom: 0.3rem; }
+.get-app li span { white-space: nowrap; }
+.split-card .login a { color: var(--primary); }
+.split-card .login .login-privacy a { color: var(--muted); }
+.get-app p { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.95rem; }
+.panels { display: grid; gap: 0.75rem; margin-top: 2.5rem; text-align: left; }
+.panel { display: flex; flex-direction: column; min-height: 18rem; padding: 2rem 1.75rem; border: 2px solid var(--ink); border-radius: 2.5rem 2.5rem 0.875rem 0.875rem; }
+.panel.primary { justify-content: flex-end; background: var(--primary); color: #fff; }
+.panel.soft { background: var(--soft); }
+.panel.plain { background: var(--card); }
+.panel h2 { font-size: 2.4rem; font-weight: 300; line-height: 1.08; }
+.panel h2 b { font-weight: 800; }
+.panel p { margin: 0.5rem 0 0; font-size: 1.05rem; }
+.panel img { width: 9rem; margin: auto 0 0 auto; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.panel-head h3 { margin: 0; }
+.panel-head span { padding: 0.15rem 0.75rem; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--card); font-size: 0.85rem; }
+.day { display: grid; gap: 0.6rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.day li { display: flex; align-items: center; gap: 0.875rem; padding: 0.65rem 0.875rem; border: 2px solid transparent; border-radius: 0.625rem; background: var(--card); }
+.day li.next { border-color: var(--ink); font-weight: 700; }
+.day time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.day svg, .day em { margin-left: auto; }
+.day svg { width: 1.25rem; height: 1.25rem; color: var(--primary); }
+.day em { font-size: 0.85rem; font-style: normal; color: var(--accent); }
+
+/* Sign in: the brand beside a card on laptops, the card alone on phones. */
+.split { padding: 1.25rem 0.25rem 2rem; }
+.split-brand { display: none; }
+.split-card { width: min(100%, 29rem); margin: 0 auto; padding: 1rem 1.25rem 0.75rem; border: 2px solid var(--ink); border-radius: 1rem; background: var(--card); box-shadow: var(--lift); }
+.split-card .back { color: var(--primary); text-decoration: underline; }
+.split-card .login { padding: 0; text-align: left; }
+.split-card .login-mark { display: none; }
+.split-card .login h1 { font-size: 2rem; }
+.split-card .login form { margin-top: 1.25rem; }
+.split-card .login input, .split-card .login .button { min-height: 3.25rem; }
+.split-card .login-more { justify-content: flex-start; }
+
+@media (min-width: 56rem) {
+  /* App pages keep the strip with links. */
+  .site-head { display: grid; grid-template-columns: 1fr auto 1fr; padding: 0.7rem 2.5rem; border-bottom: 1px solid var(--rule); box-shadow: none; }
+  .site-head:not(.front) .site-for { color: var(--muted); font-size: 0.9rem; }
+  .site-head nav { justify-self: end; }
+  .site-head nav a { border: 2px solid transparent; border-radius: 0.625rem; }
+  .site-head nav a[aria-current='page'] { border-color: var(--ink); }
+  .site-head.front { grid-template-columns: 1fr auto 1fr; padding: 1rem 2.5rem; }
+  .site-year { justify-self: end; }
+  main.wide { max-width: 96rem; padding: 0 0.75rem; }
+  .home > .orb, .home > .tiles .tile { border: 2px solid var(--ink); border-radius: 0.875rem; box-shadow: none; }
+  .home > .orb img { border: 2px solid var(--ink); }
+  .panels { grid-template-columns: repeat(3, 1fr); }
+  .panel { min-height: 21rem; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 2rem; flex: 1; padding: 1.5rem 3rem; }
+  .split-brand { display: block; text-align: center; }
+  .split-brand .wordmark { font-size: clamp(3rem, 6vw, 6rem); }
+  main.wide:has(.split) { display: flex; flex-direction: column; }
+}

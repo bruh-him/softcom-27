@@ -1,26 +1,67 @@
-import { Download, Users } from 'lucide-react';
+import { Check, Download } from 'lucide-react';
 import Link from 'next/link';
+import { TAGLINE, Wordmark } from '../components/Wordmark';
 import { apk } from '../shared/release';
 
-export default function DownloadPage() {
+// A drawing of the daily tasks screen, with made-up tasks.
+const DAY = [
+  ['09:00', 'Morning medicine', 'done'],
+  ['11:30', 'Gentle walk', 'done'],
+  ['13:30', 'Lunch and water', 'next'],
+  ['17:00', 'Feed the cat', ''],
+] as const;
+
+export default function FrontPage() {
   return (
-    <div className="landing">
-      <span className="chip"><Users aria-hidden="true" /></span>
-      <h1>My Helper</h1>
-      <p>Family memories, daily tasks, your things and the way home.</p>
-      {apk ? (
-        <>
-          <a className="button" href={apk.href} download><Download aria-hidden="true" />Get the Android app</a>
-          <p className="muted">
-            Version {apk.version} (APK). Android will ask you to allow installing from outside the Play Store.
-            If an older My Helper is installed, remove it first.
-          </p>
-        </>
-      ) : (
-        <p className="muted">The Android app is not available to download yet.</p>
-      )}
-      <p><Link className="back" href="/app/">Preview in the browser</Link></p>
-      <p className="muted">This demo uses made-up people and pictures.</p>
+    <div className="front-page">
+      <div className="front-intro">
+        <Wordmark as="h1" />
+        <p className="front-tagline">{TAGLINE}</p>
+        <Link className="button" href="/app/">Get started</Link>
+
+        <section className="get-app" aria-labelledby="get-app">
+          <h2 id="get-app">Get the My Helper app</h2>
+          {apk ? (
+            <>
+              <a className="button" href={apk.href} download><Download aria-hidden="true" />Download for Android</a>
+              <ol>
+                <li>Open the downloaded file <span>my-helper.apk</span>.</li>
+                <li>If asked, allow your browser to install apps, then tap Install.</li>
+                <li>Open My Helper and set it up with your family.</li>
+              </ol>
+              <p>Version {apk.version}. If an older My Helper is on the phone, remove it first.</p>
+            </>
+          ) : (
+            <p>The Android app is not available to download yet.</p>
+          )}
+        </section>
+      </div>
+
+      <div className="panels">
+        <section className="panel primary">
+          <h2>Every day, <b>one clear</b> <b>next step</b></h2>
+          <p>Family, daily tasks, your things, the way home and your papers, in one place.</p>
+        </section>
+
+        <section className="panel soft" aria-label="Example of the daily tasks screen">
+          <div className="panel-head"><h3>Ayesha’s day</h3><span>Example</span></div>
+          <ul className="day">
+            {DAY.map(([time, title, state]) => (
+              <li key={time} className={state || undefined}>
+                <time>{time}</time>{title}
+                {state === 'done' && <Check aria-label="Done" />}
+                {state === 'next' && <em>Next</em>}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="panel plain">
+          <h2>One tap, <b>family.</b></h2>
+          <p>A picture, a memory and a call button for each person.</p>
+          <img src="/media/family.svg" alt="" />
+        </section>
+      </div>
     </div>
   );
 }

@@ -1,6 +1,8 @@
 // Document pictures, encrypted on this phone with a key that cannot be exported.
 // This protects stored files; anyone who can open the app can still view them.
 
+import { documentsName } from './account';
+
 export type Doc = { id: number; label: string; image: string };
 type Row = { id: number; label: string; iv: Uint8Array<ArrayBuffer>; data: ArrayBuffer };
 
@@ -10,7 +12,7 @@ const done = <T,>(request: IDBRequest<T>) => new Promise<T>((resolve, reject) =>
 });
 
 function database(): Promise<IDBDatabase> {
-  const request = indexedDB.open('my-helper', 1);
+  const request = indexedDB.open(documentsName(), 1);
   request.onupgradeneeded = () => {
     request.result.createObjectStore('keys');
     request.result.createObjectStore('docs', { keyPath: 'id' });

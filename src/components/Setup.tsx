@@ -8,6 +8,7 @@ import { addDocument, listDocuments, removeDocument, type Doc } from '../shared/
 import { ayeshaData } from '../shared/ayesha';
 import { shrink } from '../shared/photo';
 import { useMyData } from '../shared/useMyData';
+import { Account } from './Account';
 
 function Section({ icon, title, detail, open, children }: { icon: ReactNode; title: string; detail: string; open?: boolean; children: ReactNode }) {
   return (
@@ -63,8 +64,8 @@ export function Setup() {
   if (!loaded) return null;
   // A blank name would be dropped on the next read, so new rows start with a placeholder.
   return (
-    <>
-      <p className="muted">For a family member. These details stay on this phone.</p>
+    <div className="setup">
+      <p className="muted">For a family member. These details stay on this device.</p>
       <Section icon={<User aria-hidden="true" />} title="Who uses this phone" detail={data.name} open>
       <label className="field">Name of the person using this phone
         <input value={data.name} onChange={(e) => update({ ...data, name: e.target.value })} />
@@ -148,6 +149,7 @@ export function Setup() {
         ? <button type="button" className="button" onClick={turnOn}>Save and turn on reminders</button>
         : <p className="muted">Reminders need the Android app.</p>}
       <Link className="button secondary" href="/app/">Done</Link>
-    </>
+      <Account />
+    </div>
   );
 }
