@@ -3,7 +3,7 @@ import { HeartHandshake } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
-import { AuthGate } from './AuthGate';
+import { DemoData } from './DemoData';
 
 const LINKS = [['/app/', 'My day'], ['/app/setup/', 'Setup'], ['/privacy/', 'Privacy']] as const;
 
@@ -12,8 +12,8 @@ export function SiteChrome({ children }: { children: ReactNode }) {
   const path = usePathname();
   // Someone who scanned the help code gets the page on its own.
   const bare = path.startsWith('/id');
-  // The front and sign-in pages show the strip on phones too, without the app's links.
-  const front = path === '/' || path.startsWith('/login');
+  // The front page shows the strip on phones too, without the app's links.
+  const front = path === '/';
   return (
     <>
       {!bare && (
@@ -29,8 +29,8 @@ export function SiteChrome({ children }: { children: ReactNode }) {
           )}
         </header>
       )}
-      <main className={bare ? 'bare' : front ? 'wide' : undefined}><AuthGate>{children}</AuthGate></main>
-      {!bare && !path.startsWith('/login') && <footer className="site-foot"><Link href="/privacy/">Privacy policy</Link></footer>}
+      <main className={bare ? 'bare' : front ? 'wide' : undefined}><DemoData>{children}</DemoData></main>
+      {!bare && <footer className="site-foot"><Link href="/privacy/">Privacy policy</Link></footer>}
     </>
   );
 }

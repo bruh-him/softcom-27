@@ -1,8 +1,8 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { emptyData, readMyData, type MyData } from '../core/myData';
-import { dataKey } from './account';
 
+export const DATA_KEY = 'my-helper.data';
 
 /** Reads and saves the details on this phone only. */
 export function useMyData() {
@@ -10,13 +10,13 @@ export function useMyData() {
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    try { setData(readMyData(localStorage.getItem(dataKey()))); } catch { /* stay empty */ }
+    try { setData(readMyData(localStorage.getItem(DATA_KEY))); } catch { /* stay empty */ }
     setLoaded(true);
   }, []);
 
   function save(next: MyData): boolean {
     setData(next);
-    try { localStorage.setItem(dataKey(), JSON.stringify(next)); return true; } catch { return false; }
+    try { localStorage.setItem(DATA_KEY, JSON.stringify(next)); return true; } catch { return false; }
   }
 
   return { data, loaded, save };

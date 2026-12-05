@@ -8,7 +8,6 @@ import '@fontsource/atkinson-hyperlegible/400.css';
 import '@fontsource/atkinson-hyperlegible/700.css';
 import './globals.css';
 import './desktop.css';
-import './login.css';
 import './outline.css';
 
 // Headings only. Reading text stays in Atkinson Hyperlegible, which is made to be easy to read.

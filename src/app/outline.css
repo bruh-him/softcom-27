@@ -4,14 +4,11 @@
 h1, h2, h3, .brand, .wordmark, .orb strong, .feature strong { font-family: var(--font-display), Georgia, serif; letter-spacing: -0.01em; }
 
 /* Buttons and cards */
-.button, .login .button { border: 2px solid var(--ink); border-radius: 0.625rem; }
 .button.secondary { background: var(--card); color: var(--ink); }
-.login .button.google, .login .button.outline { border-color: var(--ink); background: var(--card); box-shadow: none; }
 .tile, .row, .section, .item, .account, .feature { border: 2px solid var(--ink); border-radius: 0.875rem; box-shadow: none; }
 .task.next { border: 3px solid var(--accent); }
 .sheet { border: 2px solid var(--ink); }
 .icon-button { border: 2px solid var(--ink); border-radius: 0.625rem; background: var(--card); }
-.field input, .login input { border: 1.5px solid var(--line); border-radius: 0.625rem; }
 .orb img { border: 2px solid var(--ink); box-shadow: none; }
 
 /* Top strip */
@@ -38,8 +35,6 @@ h1.wordmark { font-size: clamp(2.5rem, 12vw, 6rem); }
 .get-app ol { margin: 0.9rem 0; padding-left: 1.25rem; color: var(--muted); font-size: 0.95rem; }
 .get-app li { margin-bottom: 0.3rem; }
 .get-app li span { white-space: nowrap; }
-.split-card .login a { color: var(--primary); }
-.split-card .login .login-privacy a { color: var(--muted); }
 .get-app p { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.95rem; }
 .panels { display: grid; gap: 0.75rem; margin-top: 2.5rem; text-align: left; }
 .panel { display: flex; flex-direction: column; min-height: 18rem; padding: 2rem 1.75rem; border: 2px solid var(--ink); border-radius: 2.5rem 2.5rem 0.875rem 0.875rem; }
@@ -66,11 +61,6 @@ h1.wordmark { font-size: clamp(2.5rem, 12vw, 6rem); }
 .split-brand { display: none; }
 .split-card { width: min(100%, 22rem); margin: 0 auto; padding: 0.5rem 1.1rem 0.5rem; border: 2px solid var(--ink); border-radius: 1rem; background: var(--card); box-shadow: var(--lift); }
 .split-card .back { color: var(--primary); text-decoration: underline; }
-.split-card .login { padding: 0; text-align: left; }
-.split-card .login-mark { display: none; }
-.split-card .login h1 { margin-bottom: 0.15rem; font-size: 1.5rem; }
-.split-card .login form { margin-top: 0.8rem; }
-.split-card .login input, .split-card .login .button { min-height: 3rem; }
 
 @media (min-width: 56rem) {
   /* App pages keep the strip with links. */

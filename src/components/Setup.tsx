@@ -6,10 +6,8 @@ import { MAX_HABITS, MAX_PEOPLE, MAX_PLACES, type MyData } from '../core/myData'
 import { isAndroidApp, reschedule } from '../notifications/schedule';
 import { addDocument, listDocuments, removeDocument, type Doc } from '../shared/documents';
 import { ayeshaData, ayeshaDocuments } from '../shared/ayesha';
-import { authConfigured } from '../shared/supabase';
 import { shrink } from '../shared/photo';
 import { useMyData } from '../shared/useMyData';
-import { Account } from './Account';
 
 function Section({ icon, title, detail, open, children }: { icon: ReactNode; title: string; detail: string; open?: boolean; children: ReactNode }) {
   return (
@@ -144,19 +142,15 @@ export function Setup() {
       </label>
       </Section>
 
-      {/* With sign-in on, the demo opens by itself for the Ayesha account only. */}
-      {!authConfigured && (
-        <button type="button" className="button secondary" onClick={loadDemo}>
-          {confirmDemo ? 'Tap again to replace these details' : 'Load demo: Ayesha'}
-        </button>
-      )}
+      <button type="button" className="button secondary" onClick={loadDemo}>
+        {confirmDemo ? 'Tap again to replace these details' : 'Load demo: Ayesha'}
+      </button>
 
       <div className="status" aria-live="polite">{message}</div>
       {native
         ? <button type="button" className="button" onClick={turnOn}>Save and turn on reminders</button>
         : <p className="muted">Reminders need the Android app.</p>}
       <Link className="button secondary" href="/app/">Done</Link>
-      <Account />
     </div>
   );
 }
