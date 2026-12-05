@@ -28,7 +28,7 @@ Interaction is by touch and sight, in plain English.
 | My things (tile) | Photos and notes showing where things are kept |
 | Take me home (tile) | Shows the home address on a zoomable map and opens directions in the phone's map |
 | Documents (tile) | Pictures of documents in the vault |
-| My help code | A QR code someone else can scan |
+| My help code (back of the family card) | The card turns over every 5 seconds, on a swipe or with "Show my help code"; tapping the code shows it large for someone else to scan |
 | Setup (gear button) | For a family member: people, tasks, things, address, documents |
 
 **Reminders (Android app).** After "Save and turn on reminders" in Setup, the phone schedules the next 14 days:
@@ -45,7 +45,7 @@ Opening the app tops the schedule up. Tapping a notification opens the matching 
 
 ## 3. Design decisions
 
-- One home screen: a central "My family" circle, four icon tiles and the help code. No hidden gestures or moving text.
+- One home screen: a "My family" card that turns over to the help code, and four icon tiles. The turn is automatic every 5 seconds, can be done with a swipe or a text button, and stops when the device asks for reduced motion.
 - Details open in a sheet from the bottom, closed by its button or a tap outside.
 - Every action has a text label; pictures support the words and do not replace them.
 - A distinct icon and colour for each section (Lucide icons), and one illustration drawn for this project.
