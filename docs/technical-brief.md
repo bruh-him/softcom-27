@@ -4,11 +4,11 @@ Softcom '27 Hackathon, Inclusion and Accessibility track, ACM GIKI. 5 December 2
 
 - Live site: https://softcom-27.vercel.app/
 - Source: https://github.com/bruh-him/softcom-27
-- Android app: debug-signed APK 1.2, downloadable from the live site
+- Android app: debug-signed APK 1.3, downloadable from the live site
 
 ## 1. User, barrier, solution, outcome
 
-**User.** An adult living with early-stage dementia who already uses an Android phone. The demo uses a fictional person, "Ayesha".
+**User.** An adult living with early-stage dementia who already uses an Android phone. The demo uses a fictional person, "Ayesha"; a new device starts empty.
 
 **Barrier.** Remembering who family members are, what to do during the day, where things and documents are kept, and the way home.
 

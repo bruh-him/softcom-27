@@ -2,19 +2,17 @@
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState, type ReactNode } from 'react';
 import { isDemoAccount } from '../core/account';
-import { readMyData, type MyData } from '../core/myData';
+import { emptyData, readMyData } from '../core/myData';
 import { isAndroidApp, reschedule } from '../notifications/schedule';
 import { currentAccount, dataKey, forgetAccount, rememberAccount } from '../shared/account';
 import { ayeshaData } from '../shared/ayesha';
 import { keepFingerprint } from '../shared/fingerprint';
 import { authConfigured, supabase } from '../shared/supabase';
 
-const EMPTY: MyData = { version: 1, name: '', home: '', family: [], places: [], habits: [] };
-
 /** A first sign-in on this device starts with the demo for Ayesha, and empty for anyone else. */
 async function prepare(demo: boolean) {
   const key = dataKey();
-  if (localStorage.getItem(key) === null) localStorage.setItem(key, JSON.stringify(demo ? await ayeshaData() : EMPTY));
+  if (localStorage.getItem(key) === null) localStorage.setItem(key, JSON.stringify(demo ? await ayeshaData() : emptyData()));
   if (isAndroidApp()) await reschedule(readMyData(localStorage.getItem(key)), false);
 }
 

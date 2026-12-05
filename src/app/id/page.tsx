@@ -13,7 +13,8 @@ export default function IdPage() {
       const name = (q.get('n') ?? '').slice(0, 40);
       const contact = (q.get('c') ?? '').slice(0, 60);
       const phone = (q.get('p') ?? '').replace(/[^\d+ ]/g, '').slice(0, 20);
-      setDetails(name && phone ? { name, contact, phone } : null);
+      // The name may not be filled in yet; the number alone is enough to help.
+      setDetails(phone ? { name, contact, phone } : null);
     };
     read();
     window.addEventListener('hashchange', read);
@@ -23,7 +24,7 @@ export default function IdPage() {
   if (!details) return <><h1>My Helper</h1><p>This code has no details to show.</p></>;
   return (
     <>
-      <h1>Hello, my name is {details.name}.</h1>
+      <h1>{details.name ? `Hello, my name is ${details.name}.` : 'Hello.'}</h1>
       <p>I may need help. Please contact {details.contact || 'my family'}.</p>
       <a className="button" href={`tel:${details.phone.replace(/ /g, '')}`}>Call {details.phone}</a>
       <p className="muted">Demo with a made-up person and number.</p>

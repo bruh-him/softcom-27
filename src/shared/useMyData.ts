@@ -1,16 +1,16 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { demoData, readMyData, type MyData } from '../core/myData';
+import { emptyData, readMyData, type MyData } from '../core/myData';
 import { dataKey } from './account';
 
 
 /** Reads and saves the details on this phone only. */
 export function useMyData() {
-  const [data, setData] = useState<MyData>(demoData);
+  const [data, setData] = useState<MyData>(emptyData);
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    try { setData(readMyData(localStorage.getItem(dataKey()))); } catch { /* keep the demo */ }
+    try { setData(readMyData(localStorage.getItem(dataKey()))); } catch { /* stay empty */ }
     setLoaded(true);
   }, []);
 

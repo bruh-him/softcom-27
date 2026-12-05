@@ -10,18 +10,8 @@ export const MAX_PLACES = 4;
 export const MAX_HABITS = 6;
 export const isTime = (v: string) => /^([01]\d|2[0-3]):[0-5]\d$/.test(v);
 
-// Made-up defaults, shown until the family adds real details. No phone numbers or address.
-export const demoData = (): MyData => ({
-  version: 1,
-  name: 'Ayesha',
-  home: '',
-  family: [
-    { name: 'Sara', relationship: 'your daughter', phone: '', story: 'You and Sara spent a sunny afternoon by the kitchen window.', photo: '' },
-    { name: 'Bilal', relationship: 'your son', phone: '', story: '', photo: '' },
-  ],
-  places: [],
-  habits: [],
-});
+// A new device starts empty; the family adds the details in Setup.
+export const emptyData = (): MyData => ({ version: 1, name: '', home: '', family: [], places: [], habits: [] });
 
 const text = (v: unknown, max: number) => (typeof v === 'string' ? v.slice(0, max) : '');
 const record = (v: unknown): Record<string, unknown> => (typeof v === 'object' && v !== null ? (v as Record<string, unknown>) : {});
@@ -31,9 +21,9 @@ const picture = (v: unknown) => (typeof v === 'string' && /^data:image\/(jpeg|pn
 
 export function readMyData(raw: string | null): MyData {
   let parsed: unknown = null;
-  try { parsed = JSON.parse(raw ?? 'null'); } catch { /* unreadable: use the demo */ }
+  try { parsed = JSON.parse(raw ?? 'null'); } catch { /* unreadable: start empty */ }
   const d = record(parsed);
-  if (d.version !== 1) return demoData();
+  if (d.version !== 1) return emptyData();
   return {
     version: 1,
     name: text(d.name, 40),
