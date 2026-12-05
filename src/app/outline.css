@@ -139,3 +139,6 @@ h1.wordmark { font-size: clamp(2.5rem, 12vw, 6rem); }
   .home > .turn { grid-area: turn; justify-self: center; }
   .home > .tiles .tile { min-height: 8.5rem; }
 }
+/* Some browsers let the turned-away side show through, so hide it halfway through the flip. */
+.orb .face { transition: visibility 0s 0.3s; }
+.orb:not(.flipped) .face.back, .orb.flipped .face:not(.back) { visibility: hidden; }
